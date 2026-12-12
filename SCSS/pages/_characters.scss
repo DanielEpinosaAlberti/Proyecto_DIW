@@ -1,0 +1,224 @@
+@use "../abstracts/variables" as *;
+
+.character-panel > header {
+  margin-bottom: 16px;
+}
+.character-list {
+  display: grid;
+  gap: 12px;
+}
+.character-card {
+  display: grid;
+  grid-template-columns: 22px auto 1.4fr 1fr 0.65fr auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 110px;
+  padding: 14px;
+  border-bottom: 1px solid var(--edge);
+}
+
+.selection-mark {
+  display: grid;
+  place-items: center;
+}
+.selection-mark img {
+  grid-area: 1 / 1;
+}
+.character-status {
+  color: var(--badge-text);
+  font-size: 0.8rem;
+}
+.character-card header > p:last-child {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.character-gear small {
+  display: block;
+  text-transform: uppercase;
+}
+.character-card.is-active button {
+  color: var(--badge-text);
+}
+.character-select {
+  white-space: nowrap;
+}
+.character-add {
+  margin: 14px 0 22px;
+  text-align: left;
+}
+.character-note {
+  color: var(--muted);
+}
+.character-fields {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr 1.4fr 0.9fr;
+  gap: 18px;
+}
+.character-fields > fieldset {
+  border-top: 1px solid var(--edge);
+}
+.character-fields fieldset fieldset + fieldset {
+  margin-top: 10px;
+}
+.character-fields fieldset fieldset legend {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+.basic-fields input + label {
+  display: block;
+  margin-top: 14px;
+}
+.basic-fields input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 12px 0 2px;
+}
+.range-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.basic-fields .muted {
+  margin-top: 20px;
+}
+.icon-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 8px;
+  margin-top: 7px;
+}
+.icon-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.icon-choice > span {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.icon-choice:hover > span, .icon-choice:hover > img {
+  border-color: var(--accent);
+}
+
+.icon-choice input:checked + span, .icon-choice input:checked + img {
+  border-color: var(--accent);
+}
+
+.icon-choice > img {
+  display: block;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.icon-choice > img.role-icon {
+  object-fit: contain;
+}
+.role-options {
+  grid-template-columns: 1fr;
+}
+.character-extra {
+  display: grid;
+  grid-template-columns: 2.35fr 1fr;
+  gap: 20px;
+  margin-top: 22px;
+}
+.character-extra fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.character-extra legend {
+  padding: 0;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+@media (max-width: 1050px) {
+  .character-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .character-panel {
+    padding: 0;
+  }
+  .character-list-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .character-card {
+    position: relative;
+    grid-template-columns: 22px 45px minmax(0, 1fr) auto;
+    gap: 8px;
+    min-height: 130px;
+  }
+
+  .character-card.is-active {
+    border-color: var(--accent);
+  }
+  .character-card .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+  }
+  .character-card header {
+    grid-column: 3 / -1;
+  }
+  .character-card .rating {
+    grid-column: 1 / 4;
+  }
+  .character-gear {
+    grid-column: 4;
+    text-align: right;
+  }
+  .character-gear small {
+    display: inline;
+  }
+  .character-select {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  .character-card:has(.character-select:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .character-add {
+    padding: 0;
+  }
+  .character-add .button {
+    display: flex;
+    width: 100%;
+  }
+  .character-note {
+    padding: 10px 0;
+  }
+  .character-fields, .character-extra {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .icon-options:not(.role-options) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .role-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

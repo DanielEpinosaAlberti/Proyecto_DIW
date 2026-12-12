@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil del personaje | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
+  <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
+</head>
+<body class="background-alianza">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="solicitudes.html">Groups</a>
+      <a href="perfil.html" aria-current="page">Profile</a>
+      <a href="chat.html">Chat</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <p class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <hgroup>
+        <h1>Perfil del personaje</h1>
+        <p>Tu personaje, configuración de raid y valoraciones de otros jugadores.</p>
+      </hgroup>
+      <a class="button button--secondary" href="personajes.html">Mis personajes</a>
+    </header>
+
+    <section class="profile-layout" aria-label="Perfil y reseñas">
+      <section class="panel profile-summary" aria-labelledby="character-name">
+        <img class="avatar avatar--large" id="profile-avatar" src="assets/clases/mago.png" width="48" height="48" alt="">
+        <hgroup>
+          <h2 id="character-name">Kaelthas</h2>
+          <p id="profile-description">No-muerto · Mago · Nivel 60</p>
+          <p class="specialization" id="profile-specialization">Frost · DPS</p>
+        </hgroup>
+
+        <dl class="profile-stats">
+          <dt>Raza</dt><dd id="profile-race">No-muerto</dd>
+          <dt>Clase</dt><dd id="profile-class">Mago</dd>
+          <dt>Rol</dt><dd id="profile-role">DPS</dd>
+        </dl>
+        <p class="badge">Personaje activo</p>
+      </section>
+
+      <section class="panel profile-details" aria-labelledby="character-details-title">
+        <header class="section-heading">
+          <h2 id="character-details-title">Información del personaje</h2>
+          <button type="button" class="button" data-unavailable="La edición del perfil estará disponible cuando se conecte el servicio de personajes.">Editar perfil</button>
+        </header>
+        <p id="status" role="status"></p>
+        <dl class="data-list">
+          <dt>Raza</dt><dd id="detail-race">No-muerto</dd>
+          <dt>Clase</dt><dd id="detail-class">Mago</dd>
+          <dt>Especialización</dt><dd id="detail-specialization">Frost</dd>
+          <dt>Habilidad principal</dt><dd id="detail-main-ability">Ice Block</dd>
+          <dt>Profesiones</dt><dd id="detail-professions">Engineering 300/300 · Mining 300/300</dd>
+          <dt>Gear Score</dt><dd><span class="badge" id="detail-gear-score">198</span></dd>
+        </dl>
+      </section>
+
+      <section class="panel review-panel" id="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Reseñas y valoración</h2>
+        <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> <span id="profile-rating">4,8 / 5</span> · 42 reseñas</p>
+        <p class="muted">Valoración media de tus compañeros de raid</p>
+        <ul class="review-list">
+          <li>
+            <article>
+              <header>
+                <img class="avatar" src="assets/clases/guerrero.png" width="34" height="34" alt="">
+                <h3>Grommash_Tank</h3>
+                <p>Molten Core · hace 2 días</p>
+              </header>
+              <p class="stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5 de 5 estrellas</span></p>
+              <blockquote><p>Excelente DPS en MC. Muy coordinado y con buena actitud.</p></blockquote>
+            </article>
+          </li>
+          <li>
+            <article>
+              <header>
+                <img class="avatar" src="assets/clases/mago.png" width="34" height="34" alt="">
+                <h3>JainaFrost</h3>
+                <p>Onyxia · hace 1 semana</p>
+              </header>
+              <p class="stars"><span aria-hidden="true">★★★★★</span><span class="visually-hidden">5 de 5 estrellas</span></p>
+              <blockquote><p>Buen DPS, se comunicó bien durante toda la raid.</p></blockquote>
+            </article>
+          </li>
+        </ul>
+        <p class="muted">42 compañeros han dejado una valoración sobre tus raids.</p>
+        <a href="#reviews-title">Ver reseñas ↑</a>
+      </section>
+    </section>
+  </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="plantilla.html">Crear</a>
+      <a class="button" href="chat.html">Chat</a>
+      <a class="button" href="perfil.html" aria-current="page">Perfil</a>
+    </nav>
+  </footer>
+</body>
+</html>

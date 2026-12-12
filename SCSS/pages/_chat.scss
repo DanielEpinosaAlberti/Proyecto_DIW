@@ -1,0 +1,140 @@
+@use "../abstracts/variables" as *;
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: clamp(215px, 23%, 420px) minmax(0, 1fr);
+  gap: 20px;
+}
+.chat-members summary {
+  font-weight: 700;
+}
+.chat-members .badge {
+  float: right;
+}
+.member-group {
+  margin-top: 14px;
+}
+.member-group h2 {
+  margin-bottom: 7px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+.member-group--tank h2 {
+  color: var(--tank-highlight);
+}
+.member-group--healer h2 {
+  color: var(--healer-highlight);
+}
+.member-group--dps h2 {
+  color: var(--dps-highlight);
+}
+.member-group li, .review-list header, .requests tbody th {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 10px;
+}
+
+.member-group li {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: 0.85rem;
+}
+.member-group li + li {
+  margin-top: 6px;
+}
+.member-group .avatar, .review-list .avatar, .requests .avatar {
+  grid-row: span 2;
+}
+.member-group--tank .avatar {
+  background: var(--tank-avatar);
+}
+.member-group--healer .avatar {
+  background: var(--healer-avatar);
+}
+.member-group--dps .avatar {
+  background: var(--dps-avatar);
+}
+.member-group p {
+  padding: 5px 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.conversation {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.notice {
+  padding: 14px 16px;
+  border-left: 3px solid var(--notice-line);
+  background: var(--message-background);
+}
+.notice h3 {
+  margin-bottom: 4px;
+  color: var(--notice-highlight);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.messages {
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  min-height: 420px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+.messages li {
+  width: 65%;
+  max-width: 62ch;
+  padding: 10px 12px;
+  border-radius: $radius-sm;
+  background: var(--message-background);
+  overflow-wrap: anywhere;
+}
+
+.messages li time {
+  margin-left: 5px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.messages li p + p {
+  margin-top: 4px;
+}
+.messages .own-message {
+  justify-self: end;
+  background: var(--own-message);
+}
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.composer input[type="text"] {
+  margin-top: 0;
+  min-height: 54px;
+}
+.composer button {
+  min-width: 110px;
+}
+
+@media (max-width: 760px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .chat-members .badge {
+    float: none;
+    margin-left: 7px;
+  }
+  .messages {
+    min-height: 0;
+    padding: 10px;
+  }
+  .messages li {
+    width: 94%;
+  }
+  .composer button {
+    min-width: 0;
+  }
+}

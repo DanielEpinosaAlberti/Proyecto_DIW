@@ -1,0 +1,172 @@
+@use "../abstracts/variables" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 1px solid var(--accent);
+  border-radius: $radius-sm;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--primary-hover);
+}
+.button--secondary {
+  background: var(--secondary);
+  color: var(--text);
+  border-color: var(--control-border);
+}
+.button--secondary:hover {
+  background: var(--secondary-hover);
+}
+.button--danger {
+  color: var(--danger);
+  border-color: var(--danger-border);
+  background: var(--secondary);
+}
+.button--danger:hover {
+  background: var(--danger-hover);
+  color: var(--danger-hover-text);
+}
+.link-button {
+  padding: 0;
+  border: 0;
+  color: var(--link);
+  background: transparent;
+  text-align: left;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+input, textarea, select {
+  accent-color: var(--accent);
+}
+
+input:not([type="radio"], [type="checkbox"], [type="range"]), select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 5px;
+  padding: 9px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: inherit;
+  color-scheme: var(--scheme);
+}
+
+input:not([type="radio"], [type="checkbox"], [type="range"]):hover, select:hover, textarea:hover {
+  border-color: var(--accent);
+}
+
+input:not([type="radio"], [type="checkbox"], [type="range"]):focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+textarea {
+  resize: vertical;
+}
+input:is([type="radio"], [type="checkbox"]) {
+  margin: 0;
+}
+.inline-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--control-border);
+  border-radius: $radius-sm;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.choice input {
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+
+.choice > span {
+  padding: 0;
+}
+
+.choice:hover {
+  border-color: var(--accent);
+}
+
+.choice input:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.choice input:checked + span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.avatar--large {
+  width: 48px;
+  height: 48px;
+}
+
+img.avatar, .account__avatar img {
+  object-fit: cover;
+}
+
+.account__avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.badge {
+  display: inline-block;
+  align-self: start;
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--badge-background);
+  color: var(--badge-text);
+  font-size: 0.8rem;
+}
+
+.stars {
+  color: var(--warning);
+  letter-spacing: 0.06em;
+}
+.rating {
+  font-size: 0.85rem;
+}

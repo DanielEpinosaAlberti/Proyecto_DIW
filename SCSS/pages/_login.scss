@@ -1,0 +1,87 @@
+@use "../abstracts/variables" as *;
+
+.auth-panel {
+  max-width: 660px;
+  margin-inline: auto;
+  padding: 32px;
+  border-top: 2px solid var(--accent);
+  background: var(--surface);
+}
+.auth-panel form {
+  margin-top: 24px;
+}
+.auth-panel legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.auth-panel label[for="password"] {
+  display: block;
+  margin-top: 24px;
+}
+.auth-panel .button {
+  display: flex;
+  width: 100%;
+  margin: 20px 0;
+}
+.auth-panel footer {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+}
+.auth-panel footer .link-button {
+  margin-left: 8px;
+}
+.password-field {
+  position: relative;
+  margin-bottom: 12px;
+}
+.password-field input[type] {
+  padding-right: 100px;
+}
+.password-field button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+}
+#status:not(:empty) {
+  margin-top: 8px;
+}
+
+@media (min-width: 1000px) {
+  .auth-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas: "intro form" "register form";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 24px 6%;
+    max-width: none;
+    padding: 4%;
+  }
+
+  .auth-panel hgroup {
+    grid-area: intro;
+  }
+
+  .auth-panel form {
+    grid-area: form;
+    width: 100%;
+    max-width: 42rem;
+    margin-top: 0;
+  }
+
+  .auth-panel footer {
+    grid-area: register;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .auth-panel {
+    padding: 20px;
+  }
+}

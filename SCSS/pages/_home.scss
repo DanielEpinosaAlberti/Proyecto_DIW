@@ -1,0 +1,307 @@
+@use "../abstracts/variables" as *;
+
+.home {
+  display: grid;
+  grid-template-columns: clamp(220px, 16%, 360px) minmax(0, 1fr);
+  gap: 24px 28px;
+  padding-top: 40px;
+  background-image: linear-gradient(to bottom, var(--main-overlay) 0%, var(--main-overlay) 72%, var(--page) 100%), var(--main-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.home .page-heading {
+  grid-column: 1 / -1;
+  align-items: flex-end;
+  padding-bottom: 24px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--edge);
+}
+
+.home h1 {
+  font-size: 48px;
+}
+
+.raid-search {
+  padding-right: 20px;
+  border-right: 1px solid var(--edge);
+}
+
+.filter-heading {
+  margin-bottom: 10px;
+}
+
+.raid-query {
+  margin-bottom: 16px;
+}
+
+.raid-query input {
+  margin: 0;
+  min-height: 46px;
+}
+
+.raid-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.raid-filter-bar legend {
+  margin-bottom: 5px;
+  padding: 0;
+}
+
+.raid-filter-bar label, .raid-filter-bar legend {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.raid-filter-bar .choice {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 4px;
+}
+
+.raid-filter-bar .choice > span {
+  display: block;
+  padding: 0;
+}
+
+.raid-filter-bar select {
+  min-height: 36px;
+  margin: 2px 0 4px;
+  padding: 6px 8px;
+}
+
+.raid-results h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--edge);
+}
+
+#no-raids {
+  padding: 20px 0;
+  color: var(--muted);
+}
+
+.raid-card {
+  display: grid;
+  grid-template-columns: clamp(220px, 26%, 420px) minmax(0, 1fr) minmax(146px, 15%);
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+  transition: background-color 160ms ease, padding 160ms ease;
+}
+
+.raid-card:hover {
+  padding-right: 12px;
+  padding-left: 12px;
+  background: var(--row-hover);
+}
+
+.raid-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: $radius-sm;
+  object-fit: cover;
+}
+
+#blackwing-lair .raid-image {
+  object-position: 35% center;
+}
+
+.raid-info h3 {
+  margin-bottom: 2px;
+  font-family: $heading-font;
+  font-size: 30px;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+.raid-info p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.raid-info .raid-type {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.raid-summary {
+  padding-left: 16px;
+  border-left: 1px solid var(--edge);
+}
+
+.raid-players {
+  color: var(--muted);
+  line-height: 1.15;
+}
+
+.raid-players strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--players);
+  font-size: 28px;
+}
+
+.raid-players strong span {
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: normal;
+}
+
+.raid-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: $radius-sm;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.raid-link:hover {
+  border-color: var(--accent);
+  background: var(--primary-hover);
+  color: var(--white);
+}
+
+.raid-link:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1440px) {
+  .home h1 {
+    font-size: 3rem;
+  }
+
+  .raid-info h3, .raid-players strong {
+    font-size: 2rem;
+  }
+
+  .raid-card {
+    gap: 28px;
+    padding: 18px 0;
+  }
+}
+
+@media (max-width: 960px) {
+  .home {
+    grid-template-columns: 184px minmax(0, 1fr);
+    column-gap: 20px;
+  }
+
+  .raid-card {
+    grid-template-columns: 30% minmax(0, 1fr) 108px;
+    gap: 14px;
+  }
+
+  .raid-info h3 {
+    font-size: 24px;
+  }
+
+  .raid-image {
+    height: 128px;
+  }
+
+  .raid-summary {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 760px) {
+  .home {
+    display: block;
+    padding-top: 26px;
+  }
+
+  .home h1 {
+    font-size: 32px;
+  }
+
+  .home .page-heading {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  .raid-search {
+    padding: 0;
+    border: 0;
+  }
+
+  .raid-filter-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 12px;
+  }
+
+  .raid-filter-bar fieldset {
+    width: 100%;
+  }
+
+  .raid-filter-bar .choice {
+    display: inline-flex;
+    margin-right: 3px;
+  }
+
+  .raid-results {
+    margin-top: 26px;
+  }
+
+  .raid-card {
+    grid-template-columns: 32% 1fr;
+    align-items: start;
+    gap: 6px 12px;
+  }
+
+  .raid-image {
+    grid-row: span 2;
+    height: 132px;
+  }
+
+  .raid-info h3 {
+    font-size: 23px;
+  }
+
+  .raid-info p {
+    font-size: 13px;
+  }
+
+  .raid-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 3px 12px;
+    padding: 0;
+    border: 0;
+  }
+
+  .raid-players, .raid-link {
+    font-size: 13px;
+  }
+
+  .raid-players strong {
+    display: inline;
+    font-size: 20px;
+  }
+
+  .raid-players strong span {
+    font-size: 13px;
+  }
+
+  .raid-link {
+    margin-top: 0;
+    padding: 5px 8px;
+  }
+}

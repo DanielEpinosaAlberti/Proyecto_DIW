@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mis personajes | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
+  <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
+</head>
+<body class="background-alianza">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="solicitudes.html">Groups</a>
+      <a href="perfil.html">Profile</a>
+      <a href="chat.html">Chat</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <a class="button button--secondary mobile-only quick-link" href="perfil.html">← Perfil</a>
+    <p class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <hgroup>
+        <h1>Mis personajes</h1>
+        <p>Gestiona tus personajes y elige con cuál participar en las raids.</p>
+      </hgroup>
+      <p class="actions desktop-only">
+        <a class="button button--secondary" href="perfil.html">Volver al perfil</a>
+        <a class="button" href="anadir-personaje.html">Añadir personaje</a>
+      </p>
+    </header>
+
+    <section class="panel character-panel" aria-labelledby="characters-title">
+      <header class="section-heading character-list-heading">
+        <h2 id="characters-title">Personajes vinculados a tu cuenta</h2>
+        <p class="desktop-only">3 de 10</p>
+      </header>
+
+      <ul class="character-list" id="characters">
+        <li>
+          <article class="character-card is-active" data-character="kaelthas">
+            <span class="selection-mark" aria-hidden="true">
+              <img src="assets/personaje-opcion-activa.svg" width="22" height="22" alt="">
+              <img src="assets/personaje-activo.svg" width="10" height="10" alt="">
+            </span>
+            <img class="avatar avatar--large" src="assets/clases/mago.png" width="48" height="48" alt="">
+            <header>
+              <p class="character-status">Principal · Activo</p>
+              <h3>Kaelthas</h3>
+              <p>Mago no-muerto · Nivel 60</p>
+            </header>
+            <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 <span class="desktop-only">· 42 reseñas</span></p>
+            <p class="character-gear"><small>Gear Score</small> <strong>198</strong></p>
+            <button type="button" class="button button--secondary character-select" aria-label="Elegir a Kaelthas" aria-pressed="true">Personaje activo</button>
+          </article>
+        </li>
+        <li>
+          <article class="character-card" data-character="uther">
+            <span class="selection-mark" aria-hidden="true">
+              <img src="assets/personaje-opcion.svg" width="22" height="22" alt="">
+              <img src="assets/personaje-activo.svg" width="10" height="10" alt="" hidden>
+            </span>
+            <img class="avatar avatar--large" src="assets/clases/paladin.png" width="48" height="48" alt="">
+            <header>
+              <p class="character-status">Alternativo</p>
+              <h3>Uther_Light</h3>
+              <p>Paladín humano · Nivel 60</p>
+            </header>
+            <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4,7 / 5 <span class="desktop-only">· 42 reseñas</span></p>
+            <p class="character-gear"><small>Gear Score</small> <strong>192</strong></p>
+            <button type="button" class="button button--secondary character-select" aria-label="Elegir a Uther_Light" aria-pressed="false">Elegir personaje</button>
+          </article>
+        </li>
+        <li>
+          <article class="character-card" data-character="thrall">
+            <span class="selection-mark" aria-hidden="true">
+              <img src="assets/personaje-opcion.svg" width="22" height="22" alt="">
+              <img src="assets/personaje-activo.svg" width="10" height="10" alt="" hidden>
+            </span>
+            <img class="avatar avatar--large" src="assets/clases/guerrero.png" width="48" height="48" alt="">
+            <header>
+              <p class="character-status">Alternativo</p>
+              <h3>Thrall_EU</h3>
+              <p>Guerrero orco · Nivel 60</p>
+            </header>
+            <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span> 4,5 / 5 <span class="desktop-only">· 42 reseñas</span></p>
+            <p class="character-gear"><small>Gear Score</small> <strong>205</strong></p>
+            <button type="button" class="button button--secondary character-select" aria-label="Elegir a Thrall_EU" aria-pressed="false">Elegir personaje</button>
+          </article>
+        </li>
+      </ul>
+
+      <p class="character-add"><a class="button" href="anadir-personaje.html">+ Añadir nuevo personaje</a></p>
+      <p class="character-note">Puedes vincular hasta 10 personajes a tu perfil.</p>
+    </section>
+  </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="plantilla.html">Crear</a>
+      <a class="button" href="chat.html">Chat</a>
+      <a class="button" href="perfil.html" aria-current="true">Perfil</a>
+    </nav>
+  </footer>
+</body>
+</html>

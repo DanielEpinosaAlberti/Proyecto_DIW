@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Añadir personaje | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
+  <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
+</head>
+<body class="background-alianza">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="solicitudes.html">Groups</a>
+      <a href="perfil.html">Profile</a>
+      <a href="chat.html">Chat</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <a class="button button--secondary mobile-only quick-link" href="personajes.html">← Alters</a>
+    <p class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <h1>Añadir nuevo personaje</h1>
+      <a href="personajes.html" class="button button--secondary desktop-only">← Mis personajes</a>
+    </header>
+
+    <form action="personajes.html" id="new-character-form" data-demo>
+      <section class="character-fields" aria-label="Configuración del personaje">
+        <fieldset class="panel basic-fields">
+          <legend>Datos básicos</legend>
+          <label for="name">Nombre del personaje</label>
+          <input type="text" name="name" id="name" maxlength="24" placeholder="Nombre" required>
+          <label for="level">Nivel</label>
+          <input type="range" name="level" id="level" min="1" max="60" value="60">
+          <p class="range-scale"><span>1</span><output id="current-level" for="level">60</output></p>
+          <label for="gear">Gear Score</label>
+          <input type="number" id="gear" name="gear" min="0" placeholder="0">
+          <p class="muted">Puedes actualizar estos datos después.</p>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Raza</legend>
+          <fieldset>
+            <legend>Alianza</legend>
+            <p class="icon-options">
+            <label class="icon-choice">
+              <input type="radio" name="race" value="human" required>
+              <img class="race-icon" src="assets/razas/humano.png" alt=""> Humano
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="race" value="dwarf" required>
+              <img class="race-icon" src="assets/razas/enano.png" alt=""> Enano
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="race" value="night-elf" required>
+              <img class="race-icon" src="assets/razas/elfo-de-la-noche.png" alt=""> Elfo de la noche
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="race" value="gnome" required>
+              <img class="race-icon" src="assets/razas/gnomo.png" alt=""> Gnomo
+            </label>
+            </p>
+          </fieldset>
+          <fieldset>
+            <legend>Horda</legend>
+            <p class="icon-options">
+            <label class="icon-choice">
+              <input type="radio" name="race" value="orc" required>
+              <img class="race-icon" src="assets/razas/orco.png" alt=""> Orco
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="race" value="undead" checked required>
+              <img class="race-icon" src="assets/razas/no-muerto.png" alt=""> No-muerto
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="race" value="tauren" required>
+              <img class="race-icon" src="assets/razas/tauren.png" alt=""> Tauren
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="race" value="troll" required>
+              <img class="race-icon" src="assets/razas/troll.png" alt=""> Trol
+            </label>
+            </p>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Clase</legend>
+          <p class="icon-options">
+            <label class="icon-choice">
+              <input type="radio" name="class" value="warrior" required><img class="class-icon" src="assets/clases/guerrero.png" alt=""> Guerrero
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="paladin" required><img class="class-icon" src="assets/clases/paladin.png" alt=""> Paladín
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="hunter" required><img class="class-icon" src="assets/clases/cazador.png" alt=""> Cazador
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="rogue" required><img class="class-icon" src="assets/clases/picaro.png" alt=""> Pícaro
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="priest" required><img class="class-icon" src="assets/clases/sacerdote.png" alt=""> Sacerdote
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="shaman" required><img class="class-icon" src="assets/clases/chaman.png" alt=""> Chamán
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="mage" required><img class="class-icon" src="assets/clases/mago.png" alt=""> Mago
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="warlock" required><img class="class-icon" src="assets/clases/brujo.png" alt=""> Brujo
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="class" value="druid" required><img class="class-icon" src="assets/clases/druida.png" alt=""> Druida
+            </label>
+          </p>
+        </fieldset>
+
+        <fieldset class="panel">
+          <legend>Rol principal</legend>
+          <p class="icon-options role-options">
+            <label class="icon-choice">
+              <input type="radio" name="role" value="tank" checked required>
+              <img class="role-icon" src="assets/roles/tank.png" alt=""> Tanque
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="role" value="healer" required>
+              <img class="role-icon" src="assets/roles/healer.png" alt=""> Sanador
+            </label>
+            <label class="icon-choice">
+              <input type="radio" name="role" value="dps" required>
+              <img class="role-icon" src="assets/roles/dps.png" alt=""> DPS
+            </label>
+          </p>
+        </fieldset>
+      </section>
+
+      <section class="character-extra" aria-label="Profesiones y notas">
+        <fieldset>
+          <legend>Profesiones</legend>
+          <label>Profesión principal
+            <select name="primary-profession">
+              <option value="">Selecciona una profesión</option>
+              <option value="alchemy">Alquimia</option>
+              <option value="skinning">Desuello</option>
+              <option value="enchanting">Encantamiento</option>
+              <option value="herbalism">Herboristería</option>
+              <option value="blacksmithing">Herrería</option>
+              <option value="engineering">Ingeniería</option>
+              <option value="mining">Minería</option>
+              <option value="leatherworking">Peletería</option>
+              <option value="tailoring">Sastrería</option>
+            </select>
+          </label>
+          <label>Segunda profesión
+            <select name="secondary-profession">
+              <option value="">Selecciona una profesión</option>
+              <option value="alchemy">Alquimia</option>
+              <option value="skinning">Desuello</option>
+              <option value="enchanting">Encantamiento</option>
+              <option value="herbalism">Herboristería</option>
+              <option value="blacksmithing">Herrería</option>
+              <option value="engineering">Ingeniería</option>
+              <option value="mining">Minería</option>
+              <option value="leatherworking">Peletería</option>
+              <option value="tailoring">Sastrería</option>
+            </select>
+          </label>
+        </fieldset>
+        <label for="notes">Presentación o notas
+          <textarea name="notes" id="notes" rows="3" maxlength="500" placeholder="Cuéntanos algo sobre tu personaje…"></textarea>
+        </label>
+      </section>
+
+      <p class="actions">
+        <a href="personajes.html" class="button button--secondary">Cancelar</a>
+        <button type="submit" class="button">Crear personaje</button>
+      </p>
+    </form>
+  </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="plantilla.html">Crear</a>
+      <a class="button" href="chat.html">Chat</a>
+      <a class="button" href="perfil.html" aria-current="true">Perfil</a>
+    </nav>
+  </footer>
+</body>
+</html>

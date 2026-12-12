@@ -1,0 +1,100 @@
+@use "../abstracts/variables" as *;
+
+.rating-panel {
+  padding: 20px 0;
+  border-top: 1px solid var(--edge);
+}
+.rating-player {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 20px 0;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--edge);
+}
+.rating-player hgroup p {
+  margin-top: 2px;
+}
+.rating-panel fieldset {
+  margin-bottom: 16px;
+}
+.rating-panel legend {
+  margin-bottom: 7px;
+  padding: 0;
+}
+.star-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.star-options label {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+.star-options input {
+  position: absolute;
+  opacity: 0;
+}
+.star-options label span[aria-hidden] {
+  line-height: 1;
+  font-size: 2.25rem;
+  color: var(--warning);
+}
+.star-options label:has(input:checked) ~ label span[aria-hidden] {
+  color: var(--rating-inactive);
+}
+.star-options label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.star-options output {
+  margin-left: 12px;
+  font-size: 0.9rem;
+}
+.rating-tags .choice {
+  display: inline-grid;
+  margin: 0 4px 6px 0;
+}
+.rating-tags .choice span {
+  border-radius: 999px;
+}
+.character-count {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (min-width: 1000px) {
+  .rating-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 16px 4%;
+  }
+
+  .rating-form fieldset {
+    margin-bottom: 0;
+  }
+
+  .rating-comment {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+
+  .rating-comment textarea {
+    min-height: 152px;
+  }
+
+  .rating-form .actions {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .rating-panel {
+    padding: 16px 0;
+  }
+}

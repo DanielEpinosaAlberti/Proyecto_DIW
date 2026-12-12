@@ -1,0 +1,107 @@
+// Tema oscuro y valores compartidos
+:root {
+  --page: #18282d;
+  --mobile-page: #111d22;
+  --surface: var(--page);
+  --text: #ffffff;
+  --muted: #b7c4c7;
+  --edge: #4a6068;
+  --accent: #c6af8d;
+  --link: #66d0e4;
+  --primary: #072e3b;
+  --primary-hover: #164453;
+  --white: #ffffff;
+  --header: var(--primary);
+  --nav-hover: rgba(198, 175, 141, 0.16);
+  --row-hover: rgba(7, 46, 59, 0.42);
+  --players: var(--accent);
+
+  // Controles
+  --scheme: dark;
+  --control-border: var(--edge);
+  --focus: rgba(198, 175, 141, 0.2);
+  --secondary: transparent;
+  --secondary-hover: var(--primary-hover);
+  --danger: #ff958d;
+  --danger-border: #e27e76;
+  --danger-hover: #8f3434;
+  --danger-hover-text: var(--danger);
+  --toggle-background: var(--primary-hover);
+  --toggle-hover: #245c69;
+  --toggle-border: var(--accent);
+  --toggle-hover-border: #e0cba9;
+  --toggle-text: var(--white);
+
+  // Grupos, chat y perfil
+  --badge-background: #143b36;
+  --badge-text: #78ddd0;
+  --tank-highlight: #f3c477;
+  --healer-highlight: var(--badge-text);
+  --dps-highlight: #b3bfff;
+  --tank-avatar: #745323;
+  --healer-avatar: #21695f;
+  --dps-avatar: #3e4c96;
+  --notice-highlight: #ffcd7b;
+  --message-background: var(--surface);
+  --own-message: var(--primary);
+  --notice-line: var(--accent);
+  --specialization-background: #2e2844;
+  --warning: #ffb850;
+  --rating-inactive: #829394;
+
+  // Fondos
+  --main-image: url("../assets/fondos/fondo-principal.jpeg");
+  --alliance-image: url("../assets/fondos/fondo-alianza.jpeg");
+  --main-overlay: rgba(24, 40, 45, 0.55);
+  --alliance-overlay: rgba(24, 40, 45, 0.7);
+}
+
+// Tema claro
+.light-theme {
+  --page: #f8f6f0;
+  --mobile-page: var(--page);
+  --surface: #fffefa;
+  --text: #0c303c;
+  --muted: #344b52;
+  --edge: #b7b5a8;
+  --accent: #70480f;
+  --link: #075366;
+  --primary: #104555;
+  --primary-hover: #072e3b;
+  --header: var(--surface);
+  --nav-hover: #f1e7d5;
+  --row-hover: rgba(255, 249, 232, 0.85);
+  --players: var(--primary);
+
+  --scheme: light;
+  --control-border: #69797b;
+  --focus: var(--link);
+  --secondary: var(--surface);
+  --secondary-hover: #deedee;
+  --danger: #922f29;
+  --danger-border: var(--danger);
+  --danger-hover: var(--danger);
+  --danger-hover-text: var(--white);
+  --toggle-background: var(--surface);
+  --toggle-hover: var(--nav-hover);
+  --toggle-border: var(--control-border);
+  --toggle-hover-border: var(--accent);
+  --toggle-text: var(--text);
+
+  --badge-background: #d3ebe2;
+  --badge-text: #185646;
+  --tank-highlight: var(--accent);
+  --dps-highlight: #38478b;
+  --notice-highlight: var(--accent);
+  --message-background: transparent;
+  --own-message: transparent;
+  --notice-line: var(--edge);
+  --specialization-background: #e7e2f4;
+  --warning: var(--accent);
+  --rating-inactive: #818888;
+
+  --main-image: url("../assets/fondos/fondo-principal-claro.jpeg");
+  --alliance-image: url("../assets/fondos/fondo-alianza-claro.jpeg");
+  --main-overlay: rgba(248, 246, 240, 0.81);
+  --alliance-overlay: rgba(248, 246, 240, 0.8);
+}

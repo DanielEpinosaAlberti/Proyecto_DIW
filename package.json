@@ -5,8 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "sass:watch": "sass --watch scss/main.scss:css/style.css",
-    "sass:build": "sass scss/main.scss:css/style.css --style=compressed"
+    "sass:watch": "node node_modules/sass/sass.js --watch SCSS/main.scss SCSS/main.css",
+    "sass:build": "node node_modules/sass/sass.js SCSS/main.scss SCSS/main.css"
   },
   "keywords": [],
   "type": "commonjs",

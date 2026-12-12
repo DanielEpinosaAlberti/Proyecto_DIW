@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat de raid | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
+  <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
+</head>
+<body class="background-principal">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="solicitudes.html">Groups</a>
+      <a href="perfil.html">Profile</a>
+      <a href="chat.html" aria-current="page">Chat</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <a class="button button--secondary mobile-only quick-link" href="valorar.html">Valorar</a>
+    <p class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <hgroup>
+        <h1>Chat de raid · <span id="raid-name">Molten Core</span></h1>
+        <p id="raid-schedule">Run semanal · Hermandad · <time datetime="2026-09-27T21:00:00+02:00">27 sep 2026, 21:00 CEST</time></p>
+      </hgroup>
+      <p class="actions">
+        <a class="button button--secondary" href="valorar.html">Valorar compañeros</a>
+        <a class="button button--danger" href="index.html">Abandonar grupo</a>
+      </p>
+    </header>
+
+    <section class="chat-layout" aria-label="Grupo de raid">
+      <details class="panel chat-members" open>
+        <summary>Miembros del grupo <span class="badge" id="member-count">34 / 40</span></summary>
+        <section class="member-group member-group--tank">
+          <h2>Tanques · 2/2</h2>
+          <ul>
+            <li><img class="avatar" src="assets/clases/guerrero.png" width="34" height="34" alt=""> <strong>Thral_EU</strong><small>Orco · Guerrero · Líder</small></li>
+            <li><img class="avatar" src="assets/clases/guerrero.png" width="34" height="34" alt=""> <strong>Grommash_T</strong><small>Orco · Guerrero</small></li>
+          </ul>
+        </section>
+        <section class="member-group member-group--healer">
+          <h2>Sanadores · 12/12</h2>
+          <ul>
+            <li><img class="avatar" src="assets/clases/paladin.png" width="34" height="34" alt=""> <strong>Uther_Light</strong><small>Humano · Paladín</small></li>
+            <li><img class="avatar" src="assets/clases/druida.png" width="34" height="34" alt=""> <strong>Malfurion_H</strong><small>Elfo de la noche · Druida</small></li>
+          </ul>
+          <p>+ 10 sanadores más</p>
+        </section>
+        <section class="member-group member-group--dps">
+          <h2>DPS · 26/26</h2>
+          <ul>
+            <li><img class="avatar" src="assets/clases/mago.png" width="34" height="34" alt=""> <strong>Jaina_Ice</strong><small>Humana · Maga</small></li>
+            <li><img class="avatar" src="assets/clases/mago.png" width="34" height="34" alt=""> <strong>Kaelthas_EU · Tú</strong><small>No-muerto · Mago</small></li>
+            <li><img class="avatar" src="assets/clases/guerrero.png" width="34" height="34" alt=""> <strong>Grommash_T</strong><small>Orco · Guerrero</small></li>
+          </ul>
+          <p>+ 23 jugadores más</p>
+        </section>
+      </details>
+
+      <section class="conversation" aria-labelledby="conversation-title">
+        <h2 class="visually-hidden" id="conversation-title">Conversación</h2>
+        <aside class="notice panel">
+          <h3>Aviso del líder</h3>
+          <p>Discord obligatorio · Traigan pociones y frascos de resistencia al fuego.</p>
+        </aside>
+        <ol class="messages panel" id="messages" aria-live="polite">
+          <li>
+            <p><strong>Grommash_T · Tanque</strong> <time datetime="20:15">20:15</time></p>
+            <p>¡Buenas! Listo para el run.</p>
+          </li>
+          <li>
+            <p><strong>Uther_Light · Sanador</strong> <time datetime="20:16">20:16</time></p>
+            <p>¡Traigo 2 stacks de pociones de maná!</p>
+          </li>
+          <li>
+            <p><strong>Jaina_Ice · DPS</strong> <time datetime="20:17">20:17</time></p>
+            <p>¿Hay Discord?</p>
+          </li>
+          <li>
+            <p><strong>Thral_EU · Líder</strong> <time datetime="20:17">20:17</time></p>
+            <p>Sí Jaina, link en el aviso de arriba. Únanse todos.</p>
+          </li>
+          <li class="own-message">
+            <p><strong>Kaelthas_EU · Tú</strong> <time datetime="20:18">20:18</time></p>
+            <p>¡Listo! ¿Necesitamos frasco de resistencia al fuego?</p>
+          </li>
+        </ol>
+        <form class="composer" id="message-form">
+          <label class="visually-hidden" for="message">Mensaje para el grupo</label>
+          <input id="message" type="text" required maxlength="500" placeholder="Escribe un mensaje al grupo…">
+          <button type="submit" class="button">Enviar</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="plantilla.html">Crear</a>
+      <a class="button" href="chat.html" aria-current="page">Chat</a>
+      <a class="button" href="perfil.html">Perfil</a>
+    </nav>
+  </footer>
+</body>
+</html>

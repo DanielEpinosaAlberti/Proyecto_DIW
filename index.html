@@ -2,35 +2,131 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raidfinder Classic</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
   <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#inicio" aria-label="Raidfinder Classic, inicio">
-      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="Raidfinder Classic">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
       <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
     </a>
-
     <nav class="navigation" aria-label="Navegación principal">
-      <a href="#inicio">Home</a>
-      <a href="#groups">Groups</a>
-      <a href="#profile">Profile</a>
-      <a href="#chat">Chat</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="solicitudes.html">Groups</a>
+      <a href="perfil.html">Profile</a>
+      <a href="chat.html">Chat</a>
     </nav>
-
-    <div class="account">
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <p class="account">
       <span class="account__name">Kaelthas_EU · Undead Mage</span>
-      <a class="account__logout" href="#salir">Salir</a>
-    </div>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
   </header>
-  <main>
-    <section class="main__info">
-      <h2 class="main__text" id="main__title">Encuentra tu raid ideal</h2>
-      <h3 class="main__text">Explora grupos, revisa sus detalles y únete a una raid</h3>
-      <button id="creategroup__btn">Crear grupo • Líder de grupo</button>
+
+  <main class="page home">
+    <header class="page-heading">
+      <hgroup>
+        <h1>Encuentra tu próxima raid</h1>
+        <p>Busca un grupo y consulta cuántas plazas quedan.</p>
+      </hgroup>
+      <a class="button" href="plantilla.html">Crear grupo</a>
+    </header>
+
+    <search class="raid-search">
+      <h2 class="filter-heading desktop-only">Filtros</h2>
+      <form class="raid-filters" id="raid-filter-form">
+        <p class="raid-query">
+          <label class="visually-hidden" for="search">Buscar raid o líder</label>
+          <input type="search" id="search" name="search" placeholder="Buscar por raid o líder">
+        </p>
+        <fieldset class="raid-filter-bar">
+          <legend class="visually-hidden">Filtros</legend>
+          <fieldset>
+            <legend>Raid</legend>
+            <label class="choice"><input type="radio" name="raid" value="" checked> <span>Todas</span></label>
+            <label class="choice"><input type="radio" name="raid" value="molten-core" aria-label="Molten Core"> <span><span class="desktop-only">Molten Core</span><span class="mobile-only" aria-hidden="true">Molten</span></span></label>
+            <label class="choice"><input type="radio" name="raid" value="onyxia"> <span>Onyxia</span></label>
+            <label class="choice"><input type="radio" name="raid" value="blackwing-lair" aria-label="Blackwing Lair"> <span><span class="desktop-only">Blackwing Lair</span><span class="mobile-only" aria-hidden="true">BWL</span></span></label>
+          </fieldset>
+          <label>Idioma
+            <select name="language">
+              <option value="">Todos</option>
+              <option value="es">Español</option>
+            </select>
+          </label>
+          <label>Fecha
+            <select name="date">
+              <option value="">Cualquier fecha</option>
+              <option value="this-week">Esta semana</option>
+              <option value="next-week">Próxima semana</option>
+            </select>
+          </label>
+        </fieldset>
+      </form>
+    </search>
+
+    <section class="raid-results" aria-labelledby="raids-title">
+      <h2 id="raids-title">Raids disponibles</h2>
+      <p id="no-raids" role="status" hidden>No hay raids que coincidan con los filtros.</p>
+
+      <article class="raid-card" id="molten-core" data-raid="molten-core" data-language="es" data-date="this-week">
+        <img class="raid-image" src="assets/imagenes_raids/Molten-Core.jpg" width="800" height="600" alt="Ragnaros emerge de la lava">
+        <header class="raid-info">
+          <h3>Molten Core</h3>
+          <p class="raid-type">Run semanal</p>
+          <p>Thral_EU · <time datetime="2026-09-27T21:00:00+02:00">27 sep, 21:00 CEST</time> · Español</p>
+          <p>2 tanques · 4 sanadores · 10 DPS</p>
+        </header>
+        <footer class="raid-summary">
+          <p class="raid-players"><strong>34 <span>/ 40</span></strong> jugadores</p>
+          <a class="raid-link" href="chat.html?raid=molten-core" aria-label="Ver detalles de Molten Core">Ver detalles <span aria-hidden="true">→</span></a>
+        </footer>
+      </article>
+
+      <article class="raid-card" id="onyxia" data-raid="onyxia" data-language="es" data-date="this-week">
+        <img class="raid-image" src="assets/imagenes_raids/Onyxias-Lair.jpg" width="1024" height="768" alt="Onyxia despliega sus alas dentro de la caverna">
+        <header class="raid-info">
+          <h3>Onyxia</h3>
+          <p class="raid-type">Raid rápida</p>
+          <p>Jaina_Ice · Hoy, <time datetime="22:30">22:30 CEST</time> · Español</p>
+          <p>2 tanques · 4 sanadores · 10 DPS</p>
+        </header>
+        <footer class="raid-summary">
+          <p class="raid-players"><strong>18 <span>/ 20</span></strong> jugadores</p>
+          <a class="raid-link" href="chat.html?raid=onyxia" aria-label="Ver detalles de Onyxia">Ver detalles <span aria-hidden="true">→</span></a>
+        </footer>
+      </article>
+
+      <article class="raid-card" id="blackwing-lair" data-raid="blackwing-lair" data-language="es" data-date="this-week">
+        <img class="raid-image" src="assets/imagenes_raids/Balckwing-Lair.jpg" width="1280" height="720" alt="Nefarian sobrevuela a los jugadores en la terraza">
+        <header class="raid-info">
+          <h3>Blackwing Lair</h3>
+          <p class="raid-type">Progresión</p>
+          <p>Grommash_T · Mañana, <time datetime="20:00">20:00 CEST</time> · Español</p>
+          <p>2 tanques · 12 sanadores · 23 DPS</p>
+        </header>
+        <footer class="raid-summary">
+          <p class="raid-players"><strong>37 <span>/ 40</span></strong> jugadores</p>
+          <a class="raid-link" href="chat.html?raid=blackwing-lair" aria-label="Ver detalles de Blackwing Lair">Ver detalles <span aria-hidden="true">→</span></a>
+        </footer>
+      </article>
     </section>
   </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html" aria-current="page">Inicio</a>
+      <a class="button" href="plantilla.html">Crear</a>
+      <a class="button" href="chat.html">Chat</a>
+      <a class="button" href="perfil.html">Perfil</a>
+    </nav>
+  </footer>
 </body>
 </html>

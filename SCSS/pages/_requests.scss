@@ -1,0 +1,120 @@
+@use "../abstracts/variables" as *;
+
+.summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-bottom: 20px;
+}
+.summary-bar h2 {
+  margin-right: auto;
+}
+.table-panel {
+  overflow-x: auto;
+}
+.requests {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.requests thead {
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.requests th, .requests td {
+  padding: 10px 8px;
+  vertical-align: middle;
+}
+.requests tbody tr {
+  border-top: 1px solid var(--edge);
+  transition: background-color 160ms ease;
+}
+
+.requests tbody tr:hover {
+  background: var(--row-hover);
+}
+.requests tbody th {
+  font-weight: 400;
+}
+.requests td:last-child {
+  white-space: nowrap;
+}
+.requests .button {
+  min-height: 34px;
+  padding: 5px 14px;
+  margin-right: 8px;
+}
+.reject {
+  color: var(--danger);
+}
+.composition-status {
+  margin-top: 20px;
+}
+.progress-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 22px;
+  margin-top: 14px;
+}
+.progress-list label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 6px;
+}
+.progress-list progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.progress-list li:last-child progress {
+  accent-color: var(--warning);
+}
+
+@media (max-width: 760px) {
+  .summary-bar {
+    margin-bottom: 12px;
+  }
+  .summary-bar h2 {
+    width: 100%;
+  }
+  .table-panel {
+    padding: 0;
+  }
+  .requests, .requests tbody {
+    display: block;
+  }
+  .requests thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .requests tbody tr:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 12px 0;
+  }
+  .requests tbody th, .requests tbody td {
+    padding: 0;
+  }
+  .requests tbody th, .requests td:nth-child(4), .requests td:last-child {
+    grid-column: 1 / -1;
+  }
+  .requests td:last-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  .requests td:last-child a, .requests td:last-child button {
+    margin: 0;
+    text-align: center;
+  }
+  .progress-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

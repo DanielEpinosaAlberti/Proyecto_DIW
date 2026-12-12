@@ -1,16 +1,64 @@
 @use "../abstracts/variables" as *;
 
-* {
-  box-sizing: border-box;
+.page {
+  width: 100%;
+  padding: 32px 3% 48px;
 }
 
-body {
-  margin: 0;
-  font-family: Inter, Arial, sans-serif;
-}
-
-.main__info{
+.page-heading, .section-heading, .actions {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  margin: 1rem;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  align-items: center;
+}
+
+.actions {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+form > .actions {
+  margin-top: 24px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--edge);
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .page {
+    padding: 20px 18px 28px;
+  }
+
+  .page-heading {
+    margin-bottom: 18px;
+  }
+
+  .page-heading .actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
 }

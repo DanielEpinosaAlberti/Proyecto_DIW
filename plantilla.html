@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plantilla de grupo | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
+  <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
+</head>
+<body class="background-principal">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="solicitudes.html">Groups</a>
+      <a href="perfil.html">Profile</a>
+      <a href="chat.html">Chat</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <a class="button button--secondary mobile-only quick-link" href="solicitudes.html">Solicitudes</a>
+    <p class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <hgroup>
+        <h1>Plantilla de grupo</h1>
+        <p>Configura la composición y los requisitos para publicar tu grupo.</p>
+      </hgroup>
+    </header>
+
+    <form action="chat.html" data-demo id="group-template-form">
+      <fieldset class="panel raid-fields">
+        <legend>Datos de la raid</legend>
+        <label>Raid
+          <select name="raid" required>
+            <option value="molten-core">Molten Core</option>
+            <option value="onyxia">Onyxia</option>
+            <option value="blackwing-lair">Blackwing Lair</option>
+          </select>
+        </label>
+        <label>Capacidad <input type="number" name="capacity" min="1" max="40" value="40" required></label>
+        <label>Fecha y hora <input type="datetime-local" name="date" value="2026-09-27T21:00" required></label>
+        <label>Idioma
+          <select name="language" required>
+            <option value="es">Español</option>
+            <option value="en">Inglés</option>
+          </select>
+        </label>
+        <label>Notas <textarea name="notes" rows="1">Frascos y consumibles obligatorios</textarea></label>
+      </fieldset>
+
+      <section class="composition" aria-label="Roles y plazas de la raid">
+        <fieldset class="panel role-fields">
+          <legend>Roles requeridos</legend>
+          <label>Tanques <input type="number" name="tanks" min="0" max="40" value="2" required></label>
+          <label>Sanadores <input type="number" name="healers" min="0" max="40" value="12" required></label>
+          <label>DPS <input type="number" name="dps" min="0" max="40" value="26" required></label>
+        </fieldset>
+
+        <section class="slots" aria-labelledby="composition-title">
+          <h2 id="composition-title">Composición · <output id="slot-count">40</output> jugadores</h2>
+          <p class="muted">Define cuántas plazas necesita cada rol.</p>
+          <ul class="slot-list" id="raid-slots">
+            <li><img src="assets/roles/tank.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Tanque</span><span class="mobile-only" aria-hidden="true">T1</span><span class="visually-hidden">Tanque 1: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/tank.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Tanque</span><span class="mobile-only" aria-hidden="true">T2</span><span class="visually-hidden">Tanque 2: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H1</span><span class="visually-hidden">Sanador 1: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H2</span><span class="visually-hidden">Sanador 2: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H3</span><span class="visually-hidden">Sanador 3: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H4</span><span class="visually-hidden">Sanador 4: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H5</span><span class="visually-hidden">Sanador 5: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H6</span><span class="visually-hidden">Sanador 6: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H7</span><span class="visually-hidden">Sanador 7: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H8</span><span class="visually-hidden">Sanador 8: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H9</span><span class="visually-hidden">Sanador 9: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H10</span><span class="visually-hidden">Sanador 10: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H11</span><span class="visually-hidden">Sanador 11: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/healer.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">Sanador</span><span class="mobile-only" aria-hidden="true">H12</span><span class="visually-hidden">Sanador 12: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D1</span><span class="visually-hidden">DPS 1: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D2</span><span class="visually-hidden">DPS 2: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D3</span><span class="visually-hidden">DPS 3: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D4</span><span class="visually-hidden">DPS 4: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D5</span><span class="visually-hidden">DPS 5: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D6</span><span class="visually-hidden">DPS 6: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D7</span><span class="visually-hidden">DPS 7: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D8</span><span class="visually-hidden">DPS 8: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D9</span><span class="visually-hidden">DPS 9: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D10</span><span class="visually-hidden">DPS 10: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D11</span><span class="visually-hidden">DPS 11: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D12</span><span class="visually-hidden">DPS 12: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D13</span><span class="visually-hidden">DPS 13: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D14</span><span class="visually-hidden">DPS 14: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D15</span><span class="visually-hidden">DPS 15: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D16</span><span class="visually-hidden">DPS 16: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D17</span><span class="visually-hidden">DPS 17: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D18</span><span class="visually-hidden">DPS 18: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D19</span><span class="visually-hidden">DPS 19: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D20</span><span class="visually-hidden">DPS 20: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D21</span><span class="visually-hidden">DPS 21: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D22</span><span class="visually-hidden">DPS 22: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D23</span><span class="visually-hidden">DPS 23: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D24</span><span class="visually-hidden">DPS 24: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D25</span><span class="visually-hidden">DPS 25: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+            <li><img src="assets/roles/dps.png" alt="" aria-hidden="true"><span class="desktop-only" aria-hidden="true">DPS</span><span class="mobile-only" aria-hidden="true">D26</span><span class="visually-hidden">DPS 26: disponible</span><small class="desktop-only" aria-hidden="true">Disponible</small></li>
+          </ul>
+        </section>
+      </section>
+
+      <p class="actions">
+        <button type="submit" class="button button--secondary desktop-only" formaction="index.html">Guardar plantilla</button>
+        <button type="submit" class="button">Crear y publicar</button>
+      </p>
+    </form>
+  </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="plantilla.html" aria-current="page">Crear</a>
+      <a class="button" href="chat.html">Chat</a>
+      <a class="button" href="perfil.html">Perfil</a>
+    </nav>
+  </footer>
+</body>
+</html>

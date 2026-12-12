@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de solicitudes | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
+  <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
+</head>
+<body class="background-principal">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="solicitudes.html" aria-current="page">Groups</a>
+      <a href="perfil.html">Profile</a>
+      <a href="chat.html">Chat</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <a class="button button--secondary mobile-only quick-link" href="plantilla.html">Volver</a>
+    <p class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <hgroup>
+        <h1>Gestión de solicitudes</h1>
+        <p>Revisa a los aventureros que quieren unirse a tu grupo.</p>
+      </hgroup>
+      <a class="button button--secondary desktop-only" href="plantilla.html">Volver a la plantilla</a>
+    </header>
+
+    <section class="summary-bar panel" aria-labelledby="request-raid-title">
+      <h2 id="request-raid-title">Molten Core · Run semanal</h2>
+      <p>34 / 40 plazas ocupadas</p>
+      <p><output id="pending-count">6</output> solicitudes pendientes</p>
+    </section>
+
+    <section class="panel table-panel" tabindex="0" aria-labelledby="candidates-title">
+      <table class="requests" role="table">
+        <caption class="visually-hidden" id="candidates-title">Solicitudes de unión</caption>
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Candidato</th>
+            <th scope="col" role="columnheader">Valoración</th>
+            <th scope="col" role="columnheader">Gear Score</th>
+            <th scope="col" role="columnheader">Mensaje</th>
+            <th scope="col" role="columnheader">Acción</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <th scope="row" role="rowheader">
+              <img class="avatar" src="assets/clases/mago.png" width="34" height="34" alt="">
+              <strong>Garrosh · Nivel 60</strong><small>Orco · Mago · DPS</small>
+            </th>
+            <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
+            <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
+            <td role="cell">Experiencia en raid; llevo consumibles.</td>
+            <td role="cell">
+              <a class="button" href="chat.html" aria-label="Aceptar solicitud de Garrosh">Aceptar</a>
+              <button type="button" class="link-button reject" aria-label="Rechazar solicitud de Garrosh">Rechazar</button>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">
+              <img class="avatar" src="assets/clases/mago.png" width="34" height="34" alt="">
+              <strong>Jaina_Ice · Nivel 60</strong><small>Humana · Maga · Healer</small>
+            </th>
+            <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
+            <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
+            <td role="cell">Maga frost; disponibilidad confirmada.</td>
+            <td role="cell">
+              <a class="button" href="chat.html" aria-label="Aceptar solicitud de Jaina_Ice">Aceptar</a>
+              <button type="button" class="link-button reject" aria-label="Rechazar solicitud de Jaina_Ice">Rechazar</button>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">
+              <img class="avatar" src="assets/clases/brujo.png" width="34" height="34" alt="">
+              <strong>Eanthah · Nivel 60</strong><small>No-muerto · Brujo · DPS</small>
+            </th>
+            <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
+            <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
+            <td role="cell">Experiencia en raids de 40 jugadores.</td>
+            <td role="cell">
+              <a class="button" href="chat.html" aria-label="Aceptar solicitud de Eanthah">Aceptar</a>
+              <button type="button" class="link-button reject" aria-label="Rechazar solicitud de Eanthah">Rechazar</button>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">
+              <img class="avatar" src="assets/clases/paladin.png" width="34" height="34" alt="">
+              <strong>Uther_Light · Nivel 60</strong><small>Humano · Paladín · Healer</small>
+            </th>
+            <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
+            <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
+            <td role="cell">Puedo cubrir sanación y traer consumibles.</td>
+            <td role="cell">
+              <a class="button" href="chat.html" aria-label="Aceptar solicitud de Uther_Light">Aceptar</a>
+              <button type="button" class="link-button reject" aria-label="Rechazar solicitud de Uther_Light">Rechazar</button>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">
+              <img class="avatar" src="assets/clases/druida.png" width="34" height="34" alt="">
+              <strong>Malfurion_H · Nivel 60</strong><small>Elfo de la noche · Druida · Tank</small>
+            </th>
+            <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
+            <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
+            <td role="cell">Disponible para tanque secundario.</td>
+            <td role="cell">
+              <a class="button" href="chat.html" aria-label="Aceptar solicitud de Malfurion_H">Aceptar</a>
+              <button type="button" class="link-button reject" aria-label="Rechazar solicitud de Malfurion_H">Rechazar</button>
+            </td>
+          </tr>
+          <tr role="row">
+            <th scope="row" role="rowheader">
+              <img class="avatar" src="assets/clases/guerrero.png" width="34" height="34" alt="">
+              <strong>Thral_EU · Nivel 60</strong><small>Orco · Guerrero · Tank</small>
+            </th>
+            <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
+            <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
+            <td role="cell">Llevo defensa y consumibles completos.</td>
+            <td role="cell">
+              <a class="button" href="chat.html" aria-label="Aceptar solicitud de Thral_EU">Aceptar</a>
+              <button type="button" class="link-button reject" aria-label="Rechazar solicitud de Thral_EU">Rechazar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="visually-hidden" id="status" role="status"></p>
+    </section>
+
+    <section class="panel composition-status" aria-labelledby="composition-status-title">
+      <h2 id="composition-status-title">Estado de composición de la raid</h2>
+      <ul class="progress-list">
+        <li><label for="tanks">Tanques <strong>2 / 2</strong></label><progress id="tanks" value="2" max="2">2 de 2</progress></li>
+        <li><label for="healers">Sanadores <strong>10 / 12</strong></label><progress id="healers" value="10" max="12">10 de 12</progress></li>
+        <li><label for="dps">DPS <strong>18 / 26</strong></label><progress id="dps" value="18" max="26">18 de 26</progress></li>
+        <li><label for="open-slots">Plazas libres <strong>6 / 40</strong></label><progress id="open-slots" value="6" max="40">6 de 40</progress></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="plantilla.html" aria-current="true">Crear</a>
+      <a class="button" href="chat.html">Chat</a>
+      <a class="button" href="perfil.html">Perfil</a>
+    </nav>
+  </footer>
+</body>
+</html>

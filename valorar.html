@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valorar jugador | Raidfinder Classic</title>
+  <script>try { if (localStorage.getItem("raidfinder-theme") === "light") document.documentElement.classList.add("light-theme"); } catch {}</script>
+  <link rel="stylesheet" href="SCSS/main.css">
+  <script src="js/ui.js" defer></script>
+</head>
+<body class="background-principal">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
+      <span class="brand__name">RAIDFINDER <span class="brand__edition">/ CLASSIC</span></span>
+    </a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html">Home</a>
+      <a href="solicitudes.html">Groups</a>
+      <a href="perfil.html">Profile</a>
+      <a href="chat.html">Chat</a>
+    </nav>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <a class="button button--secondary mobile-only quick-link" href="chat.html">← Chat</a>
+    <p class="account">
+      <span class="account__name">Kaelthas_EU · Undead Mage</span>
+      <a class="account__logout" href="acceso.html">Salir</a>
+      <a class="avatar account__avatar mobile-only" href="perfil.html" aria-label="Perfil de Kaelthas">
+        <img src="assets/clases/mago.png" width="34" height="34" alt="">
+      </a>
+    </p>
+  </header>
+
+  <main class="page">
+    <header class="page-heading">
+      <hgroup>
+        <h1>Dejar reseña · Post-raid</h1>
+        <p>Comparte cómo fue la experiencia con los miembros de tu grupo.</p>
+      </hgroup>
+    </header>
+
+    <section class="panel rating-panel" aria-labelledby="rating-title">
+      <h2 id="rating-title">Valorar compañero de raid</h2>
+      <header class="rating-player">
+        <img class="avatar avatar--large" src="assets/clases/mago.png" width="48" height="48" alt="">
+        <hgroup>
+          <h3>Jaina_Ice</h3>
+          <p>Maga · Nivel 60 · Molten Core</p>
+        </hgroup>
+      </header>
+
+      <form action="perfil.html" data-demo class="rating-form" id="rating-form">
+        <fieldset>
+          <legend>Puntuación general</legend>
+          <p class="star-options">
+            <label><input type="radio" name="rating" value="1" required><span aria-hidden="true">★</span><span class="visually-hidden">1 de 5</span></label>
+            <label><input type="radio" name="rating" value="2" required><span aria-hidden="true">★</span><span class="visually-hidden">2 de 5</span></label>
+            <label><input type="radio" name="rating" value="3" required><span aria-hidden="true">★</span><span class="visually-hidden">3 de 5</span></label>
+            <label><input type="radio" name="rating" value="4" checked required><span aria-hidden="true">★</span><span class="visually-hidden">4 de 5</span></label>
+            <label><input type="radio" name="rating" value="5" required><span aria-hidden="true">★</span><span class="visually-hidden">5 de 5</span></label>
+            <output id="current-rating">4 de 5</output>
+          </p>
+        </fieldset>
+
+        <fieldset class="rating-tags">
+          <legend>Etiquetas de la experiencia</legend>
+          <label class="choice"><input type="checkbox" name="tags" value="punctual" checked> <span>Puntual</span></label>
+          <label class="choice"><input type="checkbox" name="tags" value="good-performance" checked> <span>Buen DPS / Heal</span></label>
+          <label class="choice"><input type="checkbox" name="tags" value="follows-instructions" checked> <span>Sigue instrucciones</span></label>
+          <label class="choice"><input type="checkbox" name="tags" value="toxic"> <span>Tóxico</span></label>
+          <label class="choice"><input type="checkbox" name="tags" value="leaver"> <span>Leaver</span></label>
+          <label class="choice"><input type="checkbox" name="tags" value="unprepared"> <span>Sin preparación</span></label>
+        </fieldset>
+
+        <p class="rating-comment">
+          <label for="comment">Comentario (opcional)</label>
+          <textarea id="comment" name="comment" maxlength="500" rows="4" placeholder="Escribe cómo fue tu experiencia en la raid…"></textarea>
+          <output for="comment" class="character-count" id="comment-count">0 / 500</output>
+        </p>
+        <p class="actions">
+          <a class="button button--secondary" href="chat.html">Cancelar</a>
+          <button type="submit" class="button">Enviar valoración</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="mobile-footer">
+    <nav aria-label="Navegación móvil">
+      <a class="button" href="index.html">Inicio</a>
+      <a class="button" href="plantilla.html">Crear</a>
+      <a class="button" href="chat.html" aria-current="true">Chat</a>
+      <a class="button" href="perfil.html">Perfil</a>
+    </nav>
+  </footer>
+</body>
+</html>

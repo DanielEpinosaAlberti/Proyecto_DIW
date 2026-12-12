@@ -1,0 +1,94 @@
+@use "../abstracts/variables" as *;
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-areas: "summary reviews" "details reviews";
+  gap: 24px 36px;
+}
+
+.profile-summary {
+  grid-area: summary;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+}
+.profile-summary h2 {
+  font-size: 26px;
+}
+.profile-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  gap: 3px 20px;
+  margin-left: auto;
+}
+.profile-stats dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.profile-stats dd {
+  grid-row: 2;
+}
+.specialization {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--specialization-background);
+}
+.profile-details {
+  grid-area: details;
+}
+.data-list {
+  display: grid;
+  grid-template-columns: minmax(120px, 28%) 1fr;
+  margin-top: 8px;
+}
+.data-list :is(dt, dd) {
+  padding: 15px 3px;
+  border-top: 1px solid var(--edge);
+}
+.data-list dd {
+  color: var(--muted);
+}
+.review-panel {
+  grid-area: reviews;
+}
+.review-panel .rating, .review-panel > .muted {
+  margin-top: 12px;
+}
+.review-list {
+  margin-top: 12px;
+}
+.review-list li {
+  padding-block: 18px;
+  border-block-start: 1px solid var(--edge);
+}
+.review-list header p {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.review-list .stars {
+  margin: 5px 0 7px;
+}
+.review-list blockquote {
+  color: var(--muted);
+}
+.review-panel > a {
+  display: inline-block;
+  margin-top: 18px;
+}
+
+@media (max-width: 760px) {
+  .profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "summary" "details" "reviews";
+    gap: 16px;
+  }
+  .profile-stats {
+    width: 100%;
+    margin-left: 0;
+  }
+}
