@@ -145,13 +145,19 @@ input:is([type="radio"], [type="checkbox"]) {
   color: var(--accent);
 }
 
-.detail-link span {
-  font-size: 1.25em;
+.detail-link__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  -webkit-mask: url("../assets/espadas-cruzadas.svg") center / contain no-repeat;
+  mask: url("../assets/espadas-cruzadas.svg") center / contain no-repeat;
   transition: transform 160ms ease;
 }
 
-.detail-link:hover span {
-  transform: translateX(4px);
+.detail-link:hover .detail-link__icon {
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .avatar {

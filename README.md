@@ -4,6 +4,8 @@ Raidfinder Classic es una aplicación para organizar grupos de raids de World of
 
 Este documento resume las funcionalidades y las vistas representadas en los [mockups de Figma](https://www.figma.com/design/pfbZpsNycfUNI6r9t4LYah/Mockups?node-id=3-8).
 
+Documento de la [ORBITA3.md](ORBITA3.md).
+
 ## Estilos con Sass
 
 Ejecuta `npm install` para instalar Sass y `npm run sass:build` para generar `SCSS/main.css`, la hoja de estilos que cargan las páginas. Durante el desarrollo, `npm run sass:watch` recompila el CSS al guardar.
