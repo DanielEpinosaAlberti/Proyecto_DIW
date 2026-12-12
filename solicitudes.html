@@ -20,7 +20,7 @@
       <a href="perfil.html">Profile</a>
       <a href="chat.html">Chat</a>
     </nav>
-    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" title="Cambiar al tema claro"></button>
     <a class="button button--secondary mobile-only quick-link" href="plantilla.html">Volver</a>
     <p class="account">
       <span class="account__name">Kaelthas_EU · Undead Mage</span>
@@ -62,7 +62,7 @@
           <tr role="row">
             <th scope="row" role="rowheader">
               <img class="avatar" src="assets/clases/mago.png" width="34" height="34" alt="">
-              <strong>Garrosh · Nivel 60</strong><small>Orco · Mago · DPS</small>
+              <strong>Garrosh · Nivel 60</strong><small>Orco · Mago · <img class="role-symbol" src="assets/roles/dps.png" alt=""> DPS</small>
             </th>
             <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
             <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
@@ -75,7 +75,7 @@
           <tr role="row">
             <th scope="row" role="rowheader">
               <img class="avatar" src="assets/clases/mago.png" width="34" height="34" alt="">
-              <strong>Jaina_Ice · Nivel 60</strong><small>Humana · Maga · Healer</small>
+              <strong>Jaina_Ice · Nivel 60</strong><small>Humana · Maga · <img class="role-symbol" src="assets/roles/healer.png" alt=""> Healer</small>
             </th>
             <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
             <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
@@ -88,7 +88,7 @@
           <tr role="row">
             <th scope="row" role="rowheader">
               <img class="avatar" src="assets/clases/brujo.png" width="34" height="34" alt="">
-              <strong>Eanthah · Nivel 60</strong><small>No-muerto · Brujo · DPS</small>
+              <strong>Eanthah · Nivel 60</strong><small>No-muerto · Brujo · <img class="role-symbol" src="assets/roles/dps.png" alt=""> DPS</small>
             </th>
             <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
             <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
@@ -101,7 +101,7 @@
           <tr role="row">
             <th scope="row" role="rowheader">
               <img class="avatar" src="assets/clases/paladin.png" width="34" height="34" alt="">
-              <strong>Uther_Light · Nivel 60</strong><small>Humano · Paladín · Healer</small>
+              <strong>Uther_Light · Nivel 60</strong><small>Humano · Paladín · <img class="role-symbol" src="assets/roles/healer.png" alt=""> Healer</small>
             </th>
             <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
             <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
@@ -114,7 +114,7 @@
           <tr role="row">
             <th scope="row" role="rowheader">
               <img class="avatar" src="assets/clases/druida.png" width="34" height="34" alt="">
-              <strong>Malfurion_H · Nivel 60</strong><small>Elfo de la noche · Druida · Tank</small>
+              <strong>Malfurion_H · Nivel 60</strong><small>Elfo de la noche · Druida · <img class="role-symbol" src="assets/roles/tank.png" alt=""> Tank</small>
             </th>
             <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
             <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
@@ -127,7 +127,7 @@
           <tr role="row">
             <th scope="row" role="rowheader">
               <img class="avatar" src="assets/clases/guerrero.png" width="34" height="34" alt="">
-              <strong>Thral_EU · Nivel 60</strong><small>Orco · Guerrero · Tank</small>
+              <strong>Thral_EU · Nivel 60</strong><small>Orco · Guerrero · <img class="role-symbol" src="assets/roles/tank.png" alt=""> Tank</small>
             </th>
             <td role="cell"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 / 5 · 42 reseñas</td>
             <td role="cell"><span class="visually-hidden">Gear Score </span>195</td>
@@ -145,9 +145,9 @@
     <section class="panel composition-status" aria-labelledby="composition-status-title">
       <h2 id="composition-status-title">Estado de composición de la raid</h2>
       <ul class="progress-list">
-        <li><label for="tanks">Tanques <strong>2 / 2</strong></label><progress id="tanks" value="2" max="2">2 de 2</progress></li>
-        <li><label for="healers">Sanadores <strong>10 / 12</strong></label><progress id="healers" value="10" max="12">10 de 12</progress></li>
-        <li><label for="dps">DPS <strong>18 / 26</strong></label><progress id="dps" value="18" max="26">18 de 26</progress></li>
+        <li><label for="tanks"><span><img class="role-symbol" src="assets/roles/tank.png" alt=""> Tanques</span> <strong>2 / 2</strong></label><progress id="tanks" value="2" max="2">2 de 2</progress></li>
+        <li><label for="healers"><span><img class="role-symbol" src="assets/roles/healer.png" alt=""> Sanadores</span> <strong>10 / 12</strong></label><progress id="healers" value="10" max="12">10 de 12</progress></li>
+        <li><label for="dps"><span><img class="role-symbol" src="assets/roles/dps.png" alt=""> DPS</span> <strong>18 / 26</strong></label><progress id="dps" value="18" max="26">18 de 26</progress></li>
         <li><label for="open-slots">Plazas libres <strong>6 / 40</strong></label><progress id="open-slots" value="6" max="40">6 de 40</progress></li>
       </ul>
     </section>

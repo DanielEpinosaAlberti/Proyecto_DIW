@@ -20,7 +20,7 @@
       <a href="perfil.html" aria-current="page">Profile</a>
       <a href="chat.html">Chat</a>
     </nav>
-    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" title="Cambiar al tema claro"></button>
     <p class="account">
       <span class="account__name">Kaelthas_EU · Undead Mage</span>
       <a class="account__logout" href="acceso.html">Salir</a>
@@ -51,7 +51,7 @@
         <dl class="profile-stats">
           <dt>Raza</dt><dd id="profile-race">No-muerto</dd>
           <dt>Clase</dt><dd id="profile-class">Mago</dd>
-          <dt>Rol</dt><dd id="profile-role">DPS</dd>
+          <dt>Rol</dt><dd><img class="role-symbol" id="profile-role-icon" src="assets/roles/dps.png" alt=""> <span id="profile-role">DPS</span></dd>
         </dl>
         <p class="badge">Personaje activo</p>
       </section>
@@ -59,7 +59,7 @@
       <section class="panel profile-details" aria-labelledby="character-details-title">
         <header class="section-heading">
           <h2 id="character-details-title">Información del personaje</h2>
-          <button type="button" class="button" data-unavailable="La edición del perfil estará disponible cuando se conecte el servicio de personajes.">Editar perfil</button>
+          <button type="button" class="button button--secondary" data-unavailable="La edición del perfil estará disponible cuando se conecte el servicio de personajes.">Editar perfil</button>
         </header>
         <p id="status" role="status"></p>
         <dl class="data-list">
@@ -101,7 +101,7 @@
           </li>
         </ul>
         <p class="muted">42 compañeros han dejado una valoración sobre tus raids.</p>
-        <a href="#reviews-title">Ver reseñas ↑</a>
+        <a class="detail-link" href="#reviews-title">Ver reseñas <span aria-hidden="true">↑</span></a>
       </section>
     </section>
   </main>

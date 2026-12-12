@@ -25,12 +25,11 @@
   --danger: #ff958d;
   --danger-border: #e27e76;
   --danger-hover: #8f3434;
-  --danger-hover-text: var(--danger);
-  --toggle-background: var(--primary-hover);
-  --toggle-hover: #245c69;
-  --toggle-border: var(--accent);
-  --toggle-hover-border: #e0cba9;
-  --toggle-text: var(--white);
+  --danger-hover-text: var(--white);
+  --theme-icon: url("../assets/sun.svg");
+  --theme-icon-filter: invert(1);
+  --action-border: var(--accent);
+  --danger-surface: transparent;
 
   // Grupos, chat y perfil
   --badge-background: #143b36;
@@ -76,17 +75,16 @@
   --scheme: light;
   --control-border: #69797b;
   --focus: var(--link);
-  --secondary: var(--surface);
+  --secondary: transparent;
   --secondary-hover: #deedee;
   --danger: #922f29;
   --danger-border: var(--danger);
   --danger-hover: var(--danger);
   --danger-hover-text: var(--white);
-  --toggle-background: var(--surface);
-  --toggle-hover: var(--nav-hover);
-  --toggle-border: var(--control-border);
-  --toggle-hover-border: var(--accent);
-  --toggle-text: var(--text);
+  --theme-icon: url("../assets/moon.svg");
+  --theme-icon-filter: none;
+  --action-border: var(--primary);
+  --danger-surface: var(--surface);
 
   --badge-background: #d3ebe2;
   --badge-text: #185646;

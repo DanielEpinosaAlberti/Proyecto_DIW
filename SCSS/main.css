@@ -33,10 +33,22 @@ button, summary {
   display: none !important;
 }
 
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
 body {
   background: var(--page);
   color: var(--text);
-  font-family: Arial, sans-serif;
+  font-family: "Inter", Arial, sans-serif;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -45,7 +57,7 @@ body {
   background: var(--mobile-page);
 }
 
-.background-principal, .background-alianza {
+.background-principal, .background-alianza, .background-home {
   background-color: var(--page);
   background-position: center;
   background-size: cover;
@@ -61,14 +73,18 @@ body {
   background-image: linear-gradient(var(--alliance-overlay), var(--alliance-overlay)), var(--alliance-image);
 }
 
+.background-home {
+  background-image: linear-gradient(to bottom, var(--main-overlay) 0%, var(--main-overlay) 72%, var(--page) 100%), var(--main-image);
+}
+
 h1, h2, h3 {
   line-height: 1.2;
 }
 
 h1 {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-size: 36px;
-  font-weight: normal;
+  font-weight: 600;
 }
 
 h2 {
@@ -138,7 +154,7 @@ hgroup p {
   justify-content: center;
   min-height: 42px;
   padding: 8px 18px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--action-border);
   border-radius: 6px;
   background: var(--primary);
   color: var(--white);
@@ -165,7 +181,7 @@ hgroup p {
 .button--danger {
   color: var(--danger);
   border-color: var(--danger-border);
-  background: var(--secondary);
+  background: var(--danger-surface);
 }
 
 .button--danger:hover {
@@ -238,9 +254,7 @@ input:is([type=radio], [type=checkbox]) {
   gap: 8px;
   min-height: 38px;
   padding: 6px 10px;
-  border: 1px solid var(--control-border);
   border-radius: 6px;
-  background: var(--surface);
   cursor: pointer;
 }
 
@@ -254,7 +268,7 @@ input:is([type=radio], [type=checkbox]) {
 }
 
 .choice:hover {
-  border-color: var(--accent);
+  background: var(--nav-hover);
 }
 
 .choice input:focus-visible {
@@ -265,6 +279,36 @@ input:is([type=radio], [type=checkbox]) {
 .choice input:checked + span {
   color: var(--accent);
   font-weight: 600;
+}
+
+.role-symbol {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-link:hover {
+  color: var(--accent);
+}
+
+.detail-link span {
+  font-size: 1.25em;
+  transition: transform 160ms ease;
+}
+
+.detail-link:hover span {
+  transform: translateX(4px);
 }
 
 .avatar {
@@ -344,7 +388,7 @@ img.avatar, .account__avatar img {
 }
 
 .brand__name {
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-weight: bold;
   letter-spacing: 1px;
 }
@@ -464,33 +508,42 @@ img.avatar, .account__avatar img {
   }
 }
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  flex: 0 0 auto;
-  min-height: 38px;
-  padding: 6px 12px;
-  border: 1px solid var(--toggle-border);
-  border-radius: 6px;
-  background: var(--toggle-background);
-  color: var(--toggle-text);
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  flex: 0 0 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.theme-toggle::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  background: var(--theme-icon) center/contain no-repeat;
+  filter: var(--theme-icon-filter);
 }
 
 .theme-toggle:hover {
-  background: var(--toggle-hover);
-  border-color: var(--toggle-hover-border);
+  background: var(--nav-hover);
 }
 
-@media (max-width: 760px) {
-  .theme-toggle {
-    min-height: 36px;
-    padding: 6px 9px;
-    font-size: 0.78rem;
+@media (min-width: 761px) and (max-width: 1080px) {
+  .account__name {
+    display: none;
+  }
+  .topbar, .navigation {
+    gap: 8px;
+  }
+}
+@media (max-width: 480px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+  .quick-link {
+    order: 1;
   }
 }
 .page {
@@ -526,7 +579,6 @@ form > .actions {
 .panel {
   min-width: 0;
   padding: 14px 0;
-  border-top: 1px solid var(--edge);
 }
 
 .mobile-only {
@@ -567,7 +619,7 @@ form > .actions {
 
 .composition {
   display: grid;
-  grid-template-columns: clamp(150px, 20%, 360px) minmax(0, 1fr);
+  grid-template-columns: clamp(205px, 20%, 360px) minmax(0, 1fr);
   gap: 28px;
   margin-top: 24px;
 }
@@ -577,8 +629,7 @@ form > .actions {
   grid-template-columns: 1fr minmax(55px, 35%);
   gap: 8px;
   align-items: center;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--edge);
+  padding: 8px 0;
 }
 
 .role-fields label + label {
@@ -707,12 +758,11 @@ form > .actions {
 
 .member-group li {
   padding: 5px 0;
-  border-bottom: 1px solid var(--edge);
   font-size: 0.85rem;
 }
 
 .member-group li + li {
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
 .member-group .avatar, .review-list .avatar, .requests .avatar {
@@ -879,8 +929,7 @@ form > .actions {
 }
 
 .data-list :is(dt, dd) {
-  padding: 15px 3px;
-  border-top: 1px solid var(--edge);
+  padding: 9px 3px;
 }
 
 .data-list dd {
@@ -994,31 +1043,6 @@ form > .actions {
   margin-top: 8px;
 }
 
-@media (min-width: 1000px) {
-  .auth-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    grid-template-areas: "intro form" "register form";
-    grid-template-rows: auto 1fr;
-    align-items: start;
-    gap: 24px 6%;
-    max-width: none;
-    padding: 4%;
-  }
-  .auth-panel hgroup {
-    grid-area: intro;
-  }
-  .auth-panel form {
-    grid-area: form;
-    width: 100%;
-    max-width: 42rem;
-    margin-top: 0;
-  }
-  .auth-panel footer {
-    grid-area: register;
-    margin-top: 0;
-  }
-}
 @media (max-width: 760px) {
   .auth-panel {
     padding: 20px;
@@ -1159,7 +1183,6 @@ form > .actions {
 }
 .rating-panel {
   padding: 20px 0;
-  border-top: 1px solid var(--edge);
 }
 
 .rating-player {
@@ -1328,10 +1351,6 @@ form > .actions {
   display: grid;
   grid-template-columns: 1.2fr 1.8fr 1.4fr 0.9fr;
   gap: 18px;
-}
-
-.character-fields > fieldset {
-  border-top: 1px solid var(--edge);
 }
 
 .character-fields fieldset fieldset + fieldset {
@@ -1514,27 +1533,16 @@ form > .actions {
   grid-template-columns: clamp(220px, 16%, 360px) minmax(0, 1fr);
   gap: 24px 28px;
   padding-top: 40px;
-  background-image: linear-gradient(to bottom, var(--main-overlay) 0%, var(--main-overlay) 72%, var(--page) 100%), var(--main-image);
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
 }
 
 .home .page-heading {
   grid-column: 1/-1;
   align-items: flex-end;
-  padding-bottom: 24px;
   margin-bottom: 0;
-  border-bottom: 1px solid var(--edge);
 }
 
 .home h1 {
   font-size: 48px;
-}
-
-.raid-search {
-  padding-right: 20px;
-  border-right: 1px solid var(--edge);
 }
 
 .filter-heading {
@@ -1569,7 +1577,7 @@ form > .actions {
 .raid-filter-bar .choice {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 4px;
+  padding: 4px 6px;
 }
 
 .raid-filter-bar .choice > span {
@@ -1584,8 +1592,7 @@ form > .actions {
 }
 
 .raid-results h2 {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--edge);
+  margin-bottom: 4px;
 }
 
 #no-raids {
@@ -1599,8 +1606,11 @@ form > .actions {
   align-items: center;
   gap: 24px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--edge);
   transition: background-color 160ms ease, padding 160ms ease;
+}
+
+.raid-card:not([hidden]) ~ .raid-card {
+  border-top: 1px solid var(--edge);
 }
 
 .raid-card:hover {
@@ -1624,9 +1634,9 @@ form > .actions {
 
 .raid-info h3 {
   margin-bottom: 2px;
-  font-family: Georgia, serif;
+  font-family: "Cinzel", Georgia, serif;
   font-size: 30px;
-  font-weight: normal;
+  font-weight: 600;
   line-height: 1.15;
 }
 
@@ -1641,9 +1651,24 @@ form > .actions {
   font-weight: 600;
 }
 
-.raid-summary {
-  padding-left: 16px;
-  border-left: 1px solid var(--edge);
+.raid-info .raid-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.raid-roles span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.raid-roles img {
+  width: 26px;
+  height: 26px;
 }
 
 .raid-players {
@@ -1655,6 +1680,7 @@ form > .actions {
   display: block;
   margin-bottom: 3px;
   color: var(--players);
+  font-weight: 600;
   font-size: 28px;
 }
 
@@ -1664,29 +1690,9 @@ form > .actions {
   font-weight: normal;
 }
 
-.raid-link {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 8px 12px;
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-  background: var(--primary);
-  color: var(--white);
+.raid-summary .detail-link {
+  margin-top: 6px;
   font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.raid-link:hover {
-  border-color: var(--accent);
-  background: var(--primary-hover);
-  color: var(--white);
-}
-
-.raid-link:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
 }
 
 @media (min-width: 1440px) {
@@ -1707,7 +1713,7 @@ form > .actions {
     column-gap: 20px;
   }
   .raid-card {
-    grid-template-columns: 30% minmax(0, 1fr) 108px;
+    grid-template-columns: 30% minmax(0, 1fr) 122px;
     gap: 14px;
   }
   .raid-info h3 {
@@ -1715,9 +1721,6 @@ form > .actions {
   }
   .raid-image {
     height: 128px;
-  }
-  .raid-summary {
-    padding-left: 10px;
   }
 }
 @media (max-width: 760px) {
@@ -1729,12 +1732,7 @@ form > .actions {
     font-size: 32px;
   }
   .home .page-heading {
-    padding-bottom: 16px;
     margin-bottom: 16px;
-  }
-  .raid-search {
-    padding: 0;
-    border: 0;
   }
   .raid-filter-bar {
     flex-direction: row;
@@ -1772,10 +1770,8 @@ form > .actions {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 3px 12px;
-    padding: 0;
-    border: 0;
   }
-  .raid-players, .raid-link {
+  .raid-players, .raid-summary .detail-link {
     font-size: 13px;
   }
   .raid-players strong {
@@ -1785,9 +1781,15 @@ form > .actions {
   .raid-players strong span {
     font-size: 13px;
   }
-  .raid-link {
+  .raid-summary .detail-link {
     margin-top: 0;
-    padding: 5px 8px;
+  }
+  .raid-info .raid-roles {
+    gap: 8px;
+  }
+  .raid-roles img {
+    width: 22px;
+    height: 22px;
   }
 }
 :root {
@@ -1814,12 +1816,11 @@ form > .actions {
   --danger: #ff958d;
   --danger-border: #e27e76;
   --danger-hover: #8f3434;
-  --danger-hover-text: var(--danger);
-  --toggle-background: var(--primary-hover);
-  --toggle-hover: #245c69;
-  --toggle-border: var(--accent);
-  --toggle-hover-border: #e0cba9;
-  --toggle-text: var(--white);
+  --danger-hover-text: var(--white);
+  --theme-icon: url("../assets/sun.svg");
+  --theme-icon-filter: invert(1);
+  --action-border: var(--accent);
+  --danger-surface: transparent;
   --badge-background: #143b36;
   --badge-text: #78ddd0;
   --tank-highlight: #f3c477;
@@ -1859,17 +1860,16 @@ form > .actions {
   --scheme: light;
   --control-border: #69797b;
   --focus: var(--link);
-  --secondary: var(--surface);
+  --secondary: transparent;
   --secondary-hover: #deedee;
   --danger: #922f29;
   --danger-border: var(--danger);
   --danger-hover: var(--danger);
   --danger-hover-text: var(--white);
-  --toggle-background: var(--surface);
-  --toggle-hover: var(--nav-hover);
-  --toggle-border: var(--control-border);
-  --toggle-hover-border: var(--accent);
-  --toggle-text: var(--text);
+  --theme-icon: url("../assets/moon.svg");
+  --theme-icon-filter: none;
+  --action-border: var(--primary);
+  --danger-surface: var(--surface);
   --badge-background: #d3ebe2;
   --badge-text: #185646;
   --tank-highlight: var(--accent);

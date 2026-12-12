@@ -165,32 +165,44 @@
 }
 
 .theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  flex: 0 0 auto;
-  min-height: 38px;
-  padding: 6px 12px;
-  border: 1px solid var(--toggle-border);
-  border-radius: 6px;
-  background: var(--toggle-background);
-  color: var(--toggle-text);
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  flex: 0 0 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.theme-toggle::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: auto;
+  background: var(--theme-icon) center / contain no-repeat;
+  filter: var(--theme-icon-filter);
 }
 
 .theme-toggle:hover {
-  background: var(--toggle-hover);
-  border-color: var(--toggle-hover-border);
+  background: var(--nav-hover);
 }
 
-@media (max-width: 760px) {
-  .theme-toggle {
-    min-height: 36px;
-    padding: 6px 9px;
-    font-size: 0.78rem;
+@media (min-width: 761px) and (max-width: 1080px) {
+  .account__name {
+    display: none;
+  }
+
+  .topbar, .navigation {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .quick-link {
+    order: 1;
   }
 }

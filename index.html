@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="SCSS/main.css">
   <script src="js/ui.js" defer></script>
 </head>
-<body>
+<body class="background-home">
   <header class="topbar">
     <a class="brand" href="index.html">
       <img class="brand__logo" src="assets/raidfinder-logo.png" alt="">
@@ -20,7 +20,7 @@
       <a href="perfil.html">Profile</a>
       <a href="chat.html">Chat</a>
     </nav>
-    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" title="Cambiar al tema claro"></button>
     <p class="account">
       <span class="account__name">Kaelthas_EU · Undead Mage</span>
       <a class="account__logout" href="acceso.html">Salir</a>
@@ -82,11 +82,15 @@
           <h3>Molten Core</h3>
           <p class="raid-type">Run semanal</p>
           <p>Thral_EU · <time datetime="2026-09-27T21:00:00+02:00">27 sep, 21:00 CEST</time> · Español</p>
-          <p>2 tanques · 4 sanadores · 10 DPS</p>
+          <p class="raid-roles">
+            <span title="Tanques"><img class="role-symbol" src="assets/roles/tank.png" alt="Tanques"> 2</span>
+            <span title="Sanadores"><img class="role-symbol" src="assets/roles/healer.png" alt="Sanadores"> 4</span>
+            <span title="DPS"><img class="role-symbol" src="assets/roles/dps.png" alt="DPS"> 10</span>
+          </p>
         </header>
         <footer class="raid-summary">
           <p class="raid-players"><strong>34 <span>/ 40</span></strong> jugadores</p>
-          <a class="raid-link" href="chat.html?raid=molten-core" aria-label="Ver detalles de Molten Core">Ver detalles <span aria-hidden="true">→</span></a>
+          <a class="detail-link" href="chat.html?raid=molten-core" aria-label="Ver detalles de Molten Core">Ver detalles <span aria-hidden="true">→</span></a>
         </footer>
       </article>
 
@@ -96,11 +100,15 @@
           <h3>Onyxia</h3>
           <p class="raid-type">Raid rápida</p>
           <p>Jaina_Ice · Hoy, <time datetime="22:30">22:30 CEST</time> · Español</p>
-          <p>2 tanques · 4 sanadores · 10 DPS</p>
+          <p class="raid-roles">
+            <span title="Tanques"><img class="role-symbol" src="assets/roles/tank.png" alt="Tanques"> 2</span>
+            <span title="Sanadores"><img class="role-symbol" src="assets/roles/healer.png" alt="Sanadores"> 4</span>
+            <span title="DPS"><img class="role-symbol" src="assets/roles/dps.png" alt="DPS"> 10</span>
+          </p>
         </header>
         <footer class="raid-summary">
           <p class="raid-players"><strong>18 <span>/ 20</span></strong> jugadores</p>
-          <a class="raid-link" href="chat.html?raid=onyxia" aria-label="Ver detalles de Onyxia">Ver detalles <span aria-hidden="true">→</span></a>
+          <a class="detail-link" href="chat.html?raid=onyxia" aria-label="Ver detalles de Onyxia">Ver detalles <span aria-hidden="true">→</span></a>
         </footer>
       </article>
 
@@ -110,11 +118,15 @@
           <h3>Blackwing Lair</h3>
           <p class="raid-type">Progresión</p>
           <p>Grommash_T · Mañana, <time datetime="20:00">20:00 CEST</time> · Español</p>
-          <p>2 tanques · 12 sanadores · 23 DPS</p>
+          <p class="raid-roles">
+            <span title="Tanques"><img class="role-symbol" src="assets/roles/tank.png" alt="Tanques"> 2</span>
+            <span title="Sanadores"><img class="role-symbol" src="assets/roles/healer.png" alt="Sanadores"> 12</span>
+            <span title="DPS"><img class="role-symbol" src="assets/roles/dps.png" alt="DPS"> 23</span>
+          </p>
         </header>
         <footer class="raid-summary">
           <p class="raid-players"><strong>37 <span>/ 40</span></strong> jugadores</p>
-          <a class="raid-link" href="chat.html?raid=blackwing-lair" aria-label="Ver detalles de Blackwing Lair">Ver detalles <span aria-hidden="true">→</span></a>
+          <a class="detail-link" href="chat.html?raid=blackwing-lair" aria-label="Ver detalles de Blackwing Lair">Ver detalles <span aria-hidden="true">→</span></a>
         </footer>
       </article>
     </section>

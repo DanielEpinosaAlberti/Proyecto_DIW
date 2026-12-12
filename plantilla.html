@@ -20,7 +20,7 @@
       <a href="perfil.html">Profile</a>
       <a href="chat.html">Chat</a>
     </nav>
-    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☼</span><span class="theme-toggle__label">Tema claro</span></button>
+    <button type="button" class="theme-toggle" aria-label="Cambiar al tema claro" title="Cambiar al tema claro"></button>
     <a class="button button--secondary mobile-only quick-link" href="solicitudes.html">Solicitudes</a>
     <p class="account">
       <span class="account__name">Kaelthas_EU · Undead Mage</span>
@@ -63,9 +63,9 @@
       <section class="composition" aria-label="Roles y plazas de la raid">
         <fieldset class="panel role-fields">
           <legend>Roles requeridos</legend>
-          <label>Tanques <input type="number" name="tanks" min="0" max="40" value="2" required></label>
-          <label>Sanadores <input type="number" name="healers" min="0" max="40" value="12" required></label>
-          <label>DPS <input type="number" name="dps" min="0" max="40" value="26" required></label>
+          <label><span><img class="role-symbol" src="assets/roles/tank.png" alt=""> Tanques</span> <input type="number" name="tanks" min="0" max="40" value="2" required></label>
+          <label><span><img class="role-symbol" src="assets/roles/healer.png" alt=""> Sanadores</span> <input type="number" name="healers" min="0" max="40" value="12" required></label>
+          <label><span><img class="role-symbol" src="assets/roles/dps.png" alt=""> DPS</span> <input type="number" name="dps" min="0" max="40" value="26" required></label>
         </fieldset>
 
         <section class="slots" aria-labelledby="composition-title">

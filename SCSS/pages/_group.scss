@@ -14,7 +14,7 @@
 }
 .composition {
   display: grid;
-  grid-template-columns: clamp(150px, 20%, 360px) minmax(0, 1fr);
+  grid-template-columns: clamp(205px, 20%, 360px) minmax(0, 1fr);
   gap: 28px;
   margin-top: 24px;
 }
@@ -24,8 +24,7 @@
   grid-template-columns: 1fr minmax(55px, 35%);
   gap: 8px;
   align-items: center;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--edge);
+  padding: 8px 0;
 }
 
 .role-fields label + label {

@@ -6,12 +6,12 @@
   justify-content: center;
   min-height: 42px;
   padding: 8px 18px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--action-border);
   border-radius: $radius-sm;
   background: var(--primary);
   color: var(--white);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: $semibold;
   text-align: center;
   text-decoration: none;
 }
@@ -30,7 +30,7 @@
 .button--danger {
   color: var(--danger);
   border-color: var(--danger-border);
-  background: var(--secondary);
+  background: var(--danger-surface);
 }
 .button--danger:hover {
   background: var(--danger-hover);
@@ -97,9 +97,7 @@ input:is([type="radio"], [type="checkbox"]) {
   gap: 8px;
   min-height: 38px;
   padding: 6px 10px;
-  border: 1px solid var(--control-border);
   border-radius: $radius-sm;
-  background: var(--surface);
   cursor: pointer;
 }
 
@@ -113,7 +111,7 @@ input:is([type="radio"], [type="checkbox"]) {
 }
 
 .choice:hover {
-  border-color: var(--accent);
+  background: var(--nav-hover);
 }
 
 .choice input:focus-visible {
@@ -124,6 +122,36 @@ input:is([type="radio"], [type="checkbox"]) {
 .choice input:checked + span {
   color: var(--accent);
   font-weight: 600;
+}
+
+.role-symbol {
+  width: $role-size;
+  height: $role-size;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
+.detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  color: var(--link);
+  font-weight: $semibold;
+  text-decoration: none;
+}
+
+.detail-link:hover {
+  color: var(--accent);
+}
+
+.detail-link span {
+  font-size: 1.25em;
+  transition: transform 160ms ease;
+}
+
+.detail-link:hover span {
+  transform: translateX(4px);
 }
 
 .avatar {

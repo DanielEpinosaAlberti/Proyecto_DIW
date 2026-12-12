@@ -37,11 +37,10 @@
 
 .member-group li {
   padding: 5px 0;
-  border-bottom: 1px solid var(--edge);
   font-size: 0.85rem;
 }
 .member-group li + li {
-  margin-top: 6px;
+  margin-top: 10px;
 }
 .member-group .avatar, .review-list .avatar, .requests .avatar {
   grid-row: span 2;

@@ -6,15 +6,11 @@ function setUpThemeToggle() {
   const toggle = document.querySelector(".theme-toggle");
   if (!toggle) return;
 
-  const label = toggle.querySelector(".theme-toggle__label");
-  const icon = toggle.querySelector(".theme-toggle__icon");
-
   function updateThemeButton() {
     const isLight = document.documentElement.classList.contains("light-theme");
-    toggle.setAttribute("aria-pressed", String(isLight));
-    toggle.setAttribute("aria-label", isLight ? "Cambiar al tema oscuro" : "Cambiar al tema claro");
-    label.textContent = isLight ? "Tema oscuro" : "Tema claro";
-    icon.textContent = isLight ? "◐" : "☼";
+    const action = isLight ? "Cambiar al tema oscuro" : "Cambiar al tema claro";
+    toggle.setAttribute("aria-label", action);
+    toggle.title = action;
   }
 
   toggle.addEventListener("click", () => {
@@ -31,8 +27,8 @@ function setUpThemeToggle() {
 }
 
 const alternateCharacters = {
-  uther: { name: "Uther_Light", race: "Humano", className: "Paladín", icon: "paladin", role: "Sanador", gear: 192, rating: "4,7 / 5" },
-  thrall: { name: "Thrall_EU", race: "Orco", className: "Guerrero", icon: "warrior", role: "Tanque", gear: 205, rating: "4,5 / 5" },
+  uther: { name: "Uther_Light", race: "Humano", className: "Paladín", icon: "paladin", role: "Sanador", roleIcon: "healer", gear: 192, rating: "4,7 / 5" },
+  thrall: { name: "Thrall_EU", race: "Orco", className: "Guerrero", icon: "warrior", role: "Tanque", roleIcon: "tank", gear: 205, rating: "4,5 / 5" },
 };
 
 function classIcon(icon) {
@@ -268,7 +264,8 @@ function showProfile() {
   const id = activeCharacter();
   if (!Object.hasOwn(alternateCharacters, id)) return;
 
-  const { name, race, className, icon, role, gear, rating } = alternateCharacters[id];
+  const { name, race, className, icon, role, roleIcon, gear, rating } = alternateCharacters[id];
+  byId("profile-role-icon").src = "assets/roles/" + roleIcon + ".png";
   byId("profile-avatar").src = classIcon(icon);
   const fields = {
     "character-name": name,

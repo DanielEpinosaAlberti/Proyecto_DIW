@@ -5,27 +5,16 @@
   grid-template-columns: clamp(220px, 16%, 360px) minmax(0, 1fr);
   gap: 24px 28px;
   padding-top: 40px;
-  background-image: linear-gradient(to bottom, var(--main-overlay) 0%, var(--main-overlay) 72%, var(--page) 100%), var(--main-image);
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
 }
 
 .home .page-heading {
   grid-column: 1 / -1;
   align-items: flex-end;
-  padding-bottom: 24px;
   margin-bottom: 0;
-  border-bottom: 1px solid var(--edge);
 }
 
 .home h1 {
   font-size: 48px;
-}
-
-.raid-search {
-  padding-right: 20px;
-  border-right: 1px solid var(--edge);
 }
 
 .filter-heading {
@@ -60,7 +49,7 @@
 .raid-filter-bar .choice {
   display: flex;
   justify-content: flex-start;
-  margin-bottom: 4px;
+  padding: 4px 6px;
 }
 
 .raid-filter-bar .choice > span {
@@ -75,8 +64,7 @@
 }
 
 .raid-results h2 {
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--edge);
+  margin-bottom: 4px;
 }
 
 #no-raids {
@@ -90,8 +78,11 @@
   align-items: center;
   gap: 24px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--edge);
   transition: background-color 160ms ease, padding 160ms ease;
+}
+
+.raid-card:not([hidden]) ~ .raid-card {
+  border-top: 1px solid var(--edge);
 }
 
 .raid-card:hover {
@@ -117,7 +108,7 @@
   margin-bottom: 2px;
   font-family: $heading-font;
   font-size: 30px;
-  font-weight: normal;
+  font-weight: $semibold;
   line-height: 1.15;
 }
 
@@ -129,12 +120,27 @@
 
 .raid-info .raid-type {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: $semibold;
 }
 
-.raid-summary {
-  padding-left: 16px;
-  border-left: 1px solid var(--edge);
+.raid-info .raid-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-weight: $semibold;
+  color: var(--text);
+}
+
+.raid-roles span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.raid-roles img {
+  width: 26px;
+  height: 26px;
 }
 
 .raid-players {
@@ -146,6 +152,7 @@
   display: block;
   margin-bottom: 3px;
   color: var(--players);
+  font-weight: $semibold;
   font-size: 28px;
 }
 
@@ -155,29 +162,9 @@
   font-weight: normal;
 }
 
-.raid-link {
-  display: inline-block;
-  margin-top: 10px;
-  padding: 8px 12px;
-  border: 1px solid var(--edge);
-  border-radius: $radius-sm;
-  background: var(--primary);
-  color: var(--white);
+.raid-summary .detail-link {
+  margin-top: 6px;
   font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
-}
-
-.raid-link:hover {
-  border-color: var(--accent);
-  background: var(--primary-hover);
-  color: var(--white);
-}
-
-.raid-link:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 3px;
 }
 
 @media (min-width: 1440px) {
@@ -202,7 +189,7 @@
   }
 
   .raid-card {
-    grid-template-columns: 30% minmax(0, 1fr) 108px;
+    grid-template-columns: 30% minmax(0, 1fr) 122px;
     gap: 14px;
   }
 
@@ -212,10 +199,6 @@
 
   .raid-image {
     height: 128px;
-  }
-
-  .raid-summary {
-    padding-left: 10px;
   }
 }
 
@@ -230,13 +213,7 @@
   }
 
   .home .page-heading {
-    padding-bottom: 16px;
     margin-bottom: 16px;
-  }
-
-  .raid-search {
-    padding: 0;
-    border: 0;
   }
 
   .raid-filter-bar {
@@ -283,11 +260,9 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: 3px 12px;
-    padding: 0;
-    border: 0;
   }
 
-  .raid-players, .raid-link {
+  .raid-players, .raid-summary .detail-link {
     font-size: 13px;
   }
 
@@ -300,8 +275,16 @@
     font-size: 13px;
   }
 
-  .raid-link {
+  .raid-summary .detail-link {
     margin-top: 0;
-    padding: 5px 8px;
+  }
+
+  .raid-info .raid-roles {
+    gap: 8px;
+  }
+
+  .raid-roles img {
+    width: $role-size;
+    height: $role-size;
   }
 }

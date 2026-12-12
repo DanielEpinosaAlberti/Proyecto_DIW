@@ -51,35 +51,6 @@
   margin-top: 8px;
 }
 
-@media (min-width: 1000px) {
-  .auth-panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    grid-template-areas: "intro form" "register form";
-    grid-template-rows: auto 1fr;
-    align-items: start;
-    gap: 24px 6%;
-    max-width: none;
-    padding: 4%;
-  }
-
-  .auth-panel hgroup {
-    grid-area: intro;
-  }
-
-  .auth-panel form {
-    grid-area: form;
-    width: 100%;
-    max-width: 42rem;
-    margin-top: 0;
-  }
-
-  .auth-panel footer {
-    grid-area: register;
-    margin-top: 0;
-  }
-}
-
 @media (max-width: 760px) {
   .auth-panel {
     padding: 20px;

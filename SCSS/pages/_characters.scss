@@ -54,9 +54,6 @@
   grid-template-columns: 1.2fr 1.8fr 1.4fr 0.9fr;
   gap: 18px;
 }
-.character-fields > fieldset {
-  border-top: 1px solid var(--edge);
-}
 .character-fields fieldset fieldset + fieldset {
   margin-top: 10px;
 }
