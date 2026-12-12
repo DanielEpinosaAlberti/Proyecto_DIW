@@ -794,6 +794,8 @@ form > .actions {
 }
 
 .notice {
+  width: fit-content;
+  max-width: 100%;
   padding: 14px 16px;
   border-left: 3px solid var(--notice-line);
   background: var(--message-background);
