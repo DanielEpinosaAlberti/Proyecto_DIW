@@ -1,0 +1,16 @@
+@use "../abstracts/variables" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.main__info{
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem;
+}

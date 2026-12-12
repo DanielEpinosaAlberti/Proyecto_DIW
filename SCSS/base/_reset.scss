@@ -1,0 +1,17 @@
+@use "../abstracts/variables" as *;
+
+body{
+ background-color: $surface-background;
+}
+
+.main__info{
+    color: $text-primary;
+    button{
+    color: $text-primary;
+    background-color: $color-primary;
+    padding: 1rem;
+    border-radius: $radius-sm;
+    border-color: $borders;
+    border-style:solid;
+    }
+}
